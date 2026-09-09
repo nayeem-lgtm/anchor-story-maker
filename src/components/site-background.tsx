@@ -56,6 +56,22 @@ export function SiteBackground() {
         }}
       />
 
+      {/* Drifting glass objects across the whole page */}
+      <div className="absolute inset-0 h-[200%]">
+        {GLASS_OBJECTS.map((o, i) => (
+          <img
+            key={i}
+            src={o.src}
+            alt=""
+            width={816}
+            height={816}
+            loading="lazy"
+            className={`ambient-animate absolute opacity-[0.22] blur-[0.4px] drop-shadow-[0_18px_36px_rgba(0,0,0,0.25)] ${o.className}`}
+            style={{ animation: `glass-drift ${o.duration} ease-in-out ${o.delay} infinite` }}
+          />
+        ))}
+      </div>
+
       {/* Soft flowing light animation */}
       <SmoothFlow />
     </div>
