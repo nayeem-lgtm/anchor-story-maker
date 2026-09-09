@@ -1,104 +1,86 @@
-import { ArrowUpRight, Broadcast, GlobeHemisphereWest } from "@phosphor-icons/react/dist/ssr"
-
 const routes = [
-  { path: "M92 134 Q154 42 232 117", delay: "0s" },
-  { path: "M232 117 Q308 42 372 102", delay: "-1.4s" },
-  { path: "M232 117 Q302 150 345 171", delay: "-2.8s" },
-  { path: "M92 134 Q208 204 345 171", delay: "-4.2s" },
+  { path: "M128 246 Q280 62 480 206", delay: "0s" },
+  { path: "M480 206 Q690 34 930 172", delay: "-1.3s" },
+  { path: "M480 206 Q705 302 894 326", delay: "-2.6s" },
+  { path: "M128 246 Q490 438 894 326", delay: "-3.9s" },
+  { path: "M930 172 Q1072 216 1128 276", delay: "-5.2s" },
 ]
 
 const nodes = [
-  { cx: 92, cy: 134, label: "US", value: "42%", delay: "0s" },
-  { cx: 232, cy: 117, label: "EU", value: "31%", delay: "-.8s" },
-  { cx: 372, cy: 102, label: "APAC", value: "18%", delay: "-1.6s" },
-  { cx: 345, cy: 171, label: "MEA", value: "9%", delay: "-2.4s" },
+  { cx: 128, cy: 246, delay: "0s" },
+  { cx: 480, cy: 206, delay: "-.7s" },
+  { cx: 930, cy: 172, delay: "-1.4s" },
+  { cx: 894, cy: 326, delay: "-2.1s" },
+  { cx: 1128, cy: 276, delay: "-2.8s" },
+]
+
+const signals = [
+  { label: "Solar lead", region: "CA", className: "left-[5%] top-[34%]" },
+  { label: "Inbound call", region: "TX", className: "right-[6%] top-[29%]" },
+  { label: "Insurance lead", region: "FL", className: "left-[12%] bottom-[18%]" },
+  { label: "Live transfer", region: "NY", className: "right-[12%] bottom-[15%]" },
 ]
 
 export function GlobalTrafficMap() {
   return (
-    <div className="relative w-full max-w-[440px] select-none" aria-label="Animated global traffic map showing live demand routes">
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="traffic-map-grid absolute inset-0 opacity-35" />
       <div
-        aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -z-10 h-[310px] w-[410px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
-        style={{ background: "radial-gradient(circle, color-mix(in oklch, var(--color-keppel-400) 24%, transparent), transparent 70%)" }}
+        className="absolute left-1/2 top-1/2 h-[560px] w-[1100px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[110px]"
+        style={{ background: "radial-gradient(ellipse, color-mix(in oklch, var(--color-keppel-300) 21%, transparent), transparent 68%)" }}
       />
 
-      <div className="traffic-map-shell relative overflow-hidden rounded-lg border border-[var(--color-keppel-300)]/35 bg-[var(--card)]/72 p-3 shadow-2xl backdrop-blur-xl sm:p-4">
-        <div className="mb-3 flex items-center justify-between border-b border-[var(--color-baltic-sea-700)]/70 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[var(--color-keppel-100)] text-[var(--color-keppel-600)]">
-              <GlobeHemisphereWest size={18} weight="duotone" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-xs font-semibold text-[var(--color-baltic-sea-100)]">Global traffic</p>
-              <p className="font-mono text-[9px] uppercase tracking-widest text-[var(--color-baltic-sea-400)]">Live demand network</p>
-            </div>
-          </div>
-          <span className="flex items-center gap-1.5 rounded-full bg-[var(--color-keppel-100)] px-2 py-1 font-mono text-[9px] font-semibold uppercase text-[var(--color-keppel-700)]">
-            <span className="traffic-live-dot h-1.5 w-1.5 rounded-full bg-[var(--color-keppel-500)]" /> Live
-          </span>
-        </div>
+      <svg viewBox="0 0 1240 520" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full opacity-75">
+        <defs>
+          <linearGradient id="heroLand" x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="var(--color-keppel-100)" stopOpacity=".74" />
+            <stop offset="1" stopColor="var(--color-baltic-sea-800)" stopOpacity=".4" />
+          </linearGradient>
+          <filter id="heroSignalGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
 
-        <div className="relative aspect-[1.55/1] overflow-hidden rounded-md bg-[var(--color-keppel-50)]/55">
-          <div aria-hidden="true" className="traffic-map-grid absolute inset-0 opacity-55" />
-          <svg viewBox="0 0 460 260" className="absolute inset-0 h-full w-full" role="img" aria-label="Traffic moving between North America, Europe, Asia and Africa">
-            <defs>
-              <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
-                <stop stopColor="var(--color-keppel-100)" />
-                <stop offset="1" stopColor="var(--color-baltic-sea-800)" />
-              </linearGradient>
-              <filter id="signalGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-            </defs>
+        <g fill="url(#heroLand)" stroke="var(--color-keppel-400)" strokeOpacity=".22" strokeWidth="1.4">
+          <path d="M38 152l63-81 89-29 73 23 34 52-44 38-11 64-64 38-27 68-47-11-27-67-59-38z" />
+          <path d="M237 316l49 25 39 78-21 90-36 61-29-61 10-72-39-61z" />
+          <path d="M394 91l66-35 95 13 38 34-36 36-59-10-23 38-61-13z" />
+          <path d="M459 185l77-25 74 43 23 68-43 122-65 88-42-55 5-87-47-67z" />
+          <path d="M576 91l142-60 197 27 119 79-38 60-96 15-46 61-78-13-55-56-88-15-48-46z" />
+          <path d="M890 331l71-31 73 43-23 70-78 21-61-45z" />
+        </g>
 
-            <g fill="url(#land)" stroke="var(--color-keppel-300)" strokeOpacity=".35" strokeWidth="1">
-              <path d="M30 79l23-30 35-12 29 9 13 20-17 14-4 25-24 14-10 25-18-4-10-26-22-14z" />
-              <path d="M105 151l19 10 15 30-8 36-14 24-11-24 4-29-15-24z" />
-              <path d="M181 55l26-14 38 5 15 13-14 14-23-4-9 15-24-5z" />
-              <path d="M207 92l31-10 30 17 9 27-17 49-26 35-17-22 2-35-19-27z" />
-              <path d="M252 55l57-24 78 11 47 31-15 24-38 6-18 24-31-5-22-22-35-6-19-18z" />
-              <path d="M365 179l28-12 29 17-9 28-31 8-24-18z" />
+        <g fill="none" stroke="var(--color-keppel-500)" strokeLinecap="round">
+          {routes.map((route) => (
+            <g key={route.path}>
+              <path d={route.path} strokeOpacity=".16" strokeWidth="2" />
+              <path d={route.path} className="traffic-route" strokeWidth="3" pathLength="100" style={{ animationDelay: route.delay }} />
             </g>
+          ))}
+        </g>
 
-            <g fill="none" stroke="var(--color-keppel-500)" strokeLinecap="round">
-              {routes.map((route) => (
-                <g key={route.path}>
-                  <path d={route.path} strokeOpacity=".18" strokeWidth="1.5" />
-                  <path d={route.path} className="traffic-route" strokeWidth="2" pathLength="100" style={{ animationDelay: route.delay }} />
-                </g>
-              ))}
-            </g>
+        {nodes.map((node) => (
+          <g key={`${node.cx}-${node.cy}`}>
+            <circle cx={node.cx} cy={node.cy} r="17" className="traffic-node-ring" fill="none" stroke="var(--color-keppel-500)" strokeWidth="1.5" style={{ animationDelay: node.delay }} />
+            <circle cx={node.cx} cy={node.cy} r="5" fill="var(--color-keppel-600)" filter="url(#heroSignalGlow)" />
+          </g>
+        ))}
+      </svg>
 
-            {nodes.map((node) => (
-              <g key={node.label}>
-                <circle cx={node.cx} cy={node.cy} r="11" className="traffic-node-ring" fill="none" stroke="var(--color-keppel-500)" style={{ animationDelay: node.delay }} />
-                <circle cx={node.cx} cy={node.cy} r="4" fill="var(--color-keppel-600)" filter="url(#signalGlow)" />
-              </g>
-            ))}
-          </svg>
-
-          <div className="absolute bottom-2 left-2 right-2 grid grid-cols-4 gap-1.5">
-            {nodes.map((node) => (
-              <div key={node.label} className="border border-[var(--color-keppel-200)]/80 bg-[var(--card)]/85 px-1.5 py-1.5 text-center shadow-sm backdrop-blur-sm">
-                <span className="block font-mono text-[8px] text-[var(--color-baltic-sea-400)]">{node.label}</span>
-                <span className="block text-[10px] font-semibold text-[var(--color-baltic-sea-100)]">{node.value}</span>
-              </div>
-            ))}
-          </div>
+      {signals.map((signal, index) => (
+        <div
+          key={signal.label}
+          className={`traffic-signal absolute hidden items-center gap-2 border border-[var(--color-keppel-300)]/25 bg-[var(--card)]/55 px-2.5 py-2 shadow-sm backdrop-blur-md md:flex ${signal.className}`}
+          style={{ animationDelay: `${index * -1.4}s` }}
+        >
+          <span className="traffic-live-dot h-1.5 w-1.5 rounded-full bg-[var(--color-keppel-500)]" />
+          <span className="font-mono text-[9px] uppercase text-[var(--color-baltic-sea-300)]">{signal.label}</span>
+          <span className="font-mono text-[8px] text-[var(--color-keppel-700)]">{signal.region}</span>
         </div>
+      ))}
 
-        <div className="mt-3 flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-[10px] text-[var(--color-baltic-sea-400)]">
-            <Broadcast size={13} weight="fill" className="text-[var(--color-keppel-500)]" aria-hidden="true" />
-            1,284 active signals
-          </span>
-          <span className="flex items-center gap-1 text-[10px] font-semibold text-[var(--color-keppel-700)]">
-            +18.6% <ArrowUpRight size={11} weight="bold" aria-hidden="true" />
-          </span>
-        </div>
-      </div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,color-mix(in_oklch,var(--background)_30%,transparent)_52%,var(--background)_100%)]" />
     </div>
   )
 }

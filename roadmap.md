@@ -11,3 +11,5 @@
 - [x] Brighten the phone with a pearl-and-teal interface
 - [x] Replace the oversized partner network with a compact logo rail
 - [x] Replace the hero phone with an animated global traffic map
+- [x] Move the global traffic map into the hero background and center the message
+- [x] Move live lead delivery into the section directly after the hero

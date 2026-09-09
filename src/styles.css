@@ -464,6 +464,10 @@
   animation: traffic-live 1.7s ease-in-out infinite;
 }
 
+.traffic-signal {
+  animation: traffic-signal-float 6s ease-in-out infinite;
+}
+
 @keyframes traffic-flow {
   to { stroke-dashoffset: -100; }
 }
@@ -478,6 +482,11 @@
   50% { opacity: .65; box-shadow: 0 0 0 5px transparent; }
 }
 
+@keyframes traffic-signal-float {
+  0%, 100% { opacity: .55; transform: translateY(0); }
+  50% { opacity: .9; transform: translateY(-8px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ambient-animate,
   .hero-animate {
@@ -486,6 +495,9 @@
   .traffic-route,
   .traffic-node-ring,
   .traffic-live-dot {
+    animation: none !important;
+  }
+  .traffic-signal {
     animation: none !important;
   }
 }
