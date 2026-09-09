@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
 import { LiveDeliveryPanel } from "@/components/live-delivery-panel"
-import { LeadPhone3D } from "@/components/lead-phone-3d"
+import { GlobalTrafficMap } from "@/components/global-traffic-map"
 import heroBackdrop from "@/assets/hero-glass-backdrop.jpg"
 import glassChart from "@/assets/glass-chart.png"
 import glassPhoneIcon from "@/assets/glass-phone-icon.png"
@@ -65,9 +65,9 @@ export function HeroSection() {
 
       <div className="relative mx-auto max-w-[1500px] px-2.5 sm:px-6 lg:px-10 pt-36 lg:pt-40">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-8">
-          {/* Left — 3D phone with live notifications */}
+          {/* Left — animated global demand map */}
           <div className="order-2 flex justify-center lg:order-1">
-            <LeadPhone3D />
+            <GlobalTrafficMap />
           </div>
 
           {/* Center — headline */}
