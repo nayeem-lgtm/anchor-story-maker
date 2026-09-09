@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
 import { LiveDeliveryPanel } from "@/components/live-delivery-panel"
 import { LeadPhone3D } from "@/components/lead-phone-3d"
-import heroBackdrop from "@/assets/hero-3d-backdrop.jpg"
+import heroBackdrop from "@/assets/hero-3d-backdrop-light.jpg"
 
 export function HeroSection() {
   return (
@@ -14,11 +14,11 @@ export function HeroSection() {
           alt=""
           width={1920}
           height={1280}
-          className="h-full w-full scale-110 object-cover opacity-60 blur-[2px]"
+          className="h-full w-full scale-110 object-cover opacity-80 blur-[3px]"
         />
-        <div className="absolute inset-0 bg-[var(--color-baltic-sea-950)]/55" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/60" />
+        <div className="absolute inset-0 bg-[var(--color-baltic-sea-950)]/35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/45 via-transparent to-background/45" />
 
         {/* Rotating aurora spotlight */}
         <div
