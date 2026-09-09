@@ -10,3 +10,4 @@
 - [x] Verify the refreshed homepage across desktop and mobile
 - [x] Brighten the phone with a pearl-and-teal interface
 - [x] Replace the oversized partner network with a compact logo rail
+- [x] Replace the hero phone with an animated global traffic map
