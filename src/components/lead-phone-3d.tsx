@@ -119,7 +119,10 @@ export function LeadPhone3D() {
 
           {/* Inner bezel */}
           <div className="rounded-[2.8rem] bg-black p-[7px]">
-            <div className="relative aspect-[9/19.5] overflow-hidden rounded-[2.4rem] bg-[var(--color-baltic-sea-950)]">
+            <div
+              className="relative aspect-[9/19.5] overflow-hidden rounded-[2.4rem]"
+              style={{ background: "#08120f" }}
+            >
               {/* Wallpaper */}
               <div
                 aria-hidden="true"
