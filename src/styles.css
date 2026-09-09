@@ -637,3 +637,10 @@
 @media (prefers-reduced-motion: reduce) {
   .neo-glow:hover { transform: none; }
 }
+
+/* Hero: floating glass objects */
+@keyframes glass-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  50%  { transform: translate3d(10px, -22px, 0) rotate(4deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+}
