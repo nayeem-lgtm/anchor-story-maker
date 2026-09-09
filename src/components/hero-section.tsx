@@ -2,7 +2,9 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
 import { LiveDeliveryPanel } from "@/components/live-delivery-panel"
 import { LeadPhone3D } from "@/components/lead-phone-3d"
-import heroBackdrop from "@/assets/hero-3d-backdrop-light.jpg"
+import heroBackdrop from "@/assets/hero-glass-backdrop.jpg"
+import glassChart from "@/assets/glass-chart.png"
+import glassPhoneIcon from "@/assets/glass-phone-icon.png"
 
 export function HeroSection() {
   return (
@@ -14,11 +16,29 @@ export function HeroSection() {
           alt=""
           width={1920}
           height={1280}
-          className="h-full w-full scale-110 object-cover opacity-80 blur-[3px]"
+          className="h-full w-full scale-110 object-cover opacity-90"
         />
-        <div className="absolute inset-0 bg-[var(--color-baltic-sea-950)]/35" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/45 via-transparent to-background/45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+
+        {/* Floating glass objects */}
+        <img
+          src={glassChart}
+          alt=""
+          width={816}
+          height={816}
+          loading="lazy"
+          className="hero-animate absolute left-[3%] top-[58%] hidden h-40 w-40 opacity-70 drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] lg:block xl:h-52 xl:w-52"
+          style={{ animation: "glass-drift 13s ease-in-out infinite" }}
+        />
+        <img
+          src={glassPhoneIcon}
+          alt=""
+          width={816}
+          height={816}
+          loading="lazy"
+          className="hero-animate absolute right-[4%] top-[16%] hidden h-32 w-32 opacity-70 drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] lg:block xl:h-44 xl:w-44"
+          style={{ animation: "glass-drift 16s ease-in-out 1.5s infinite" }}
+        />
 
         {/* Rotating aurora spotlight */}
         <div
