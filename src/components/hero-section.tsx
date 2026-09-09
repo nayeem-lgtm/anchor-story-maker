@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
-import { LiveDeliveryPanel } from "@/components/live-delivery-panel"
 import { GlobalTrafficMap } from "@/components/global-traffic-map"
 import heroBackdrop from "@/assets/hero-glass-backdrop.jpg"
 import glassChart from "@/assets/glass-chart.png"
@@ -8,7 +7,7 @@ import glassPhoneIcon from "@/assets/glass-phone-icon.png"
 
 export function HeroSection() {
   return (
-    <section className="relative pb-16 overflow-hidden">
+    <section className="relative min-h-[680px] overflow-hidden pb-20 sm:min-h-[720px]">
       {/* Cinematic 3D backdrop */}
       <div aria-hidden="true" className="absolute inset-0 -top-24 overflow-hidden">
         <img
@@ -63,15 +62,10 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-[1500px] px-2.5 sm:px-6 lg:px-10 pt-36 lg:pt-40">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-8">
-          {/* Left — animated global demand map */}
-          <div className="order-2 flex justify-center lg:order-1">
-            <GlobalTrafficMap />
-          </div>
+      <GlobalTrafficMap />
 
-          {/* Center — headline */}
-          <div className="relative order-1 flex flex-col items-center text-center lg:order-2">
+      <div className="relative mx-auto flex max-w-4xl justify-center px-5 pt-36 sm:px-6 lg:pt-44">
+          <div className="relative flex flex-col items-center text-center">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-x-10 -inset-y-8 -z-10 blur-2xl"
@@ -91,11 +85,11 @@ export function HeroSection() {
               <span className="text-[var(--color-keppel-400)]">High Impact.</span>
             </h1>
 
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-[var(--color-baltic-sea-200)]">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--color-baltic-sea-200)]">
               We connect your business with consumers who are ready to act.
             </p>
 
-            <p className="mt-4 max-w-md text-base leading-relaxed text-pretty text-[var(--color-baltic-sea-400)]">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-pretty text-[var(--color-baltic-sea-400)]">
               Reach qualified customers through performance-driven acquisition — real consumer demand
               matched to businesses ready to serve it, built around intent, relevance, and measurable
               performance.
@@ -117,12 +111,6 @@ export function HeroSection() {
                 See how it works
               </Button>
             </div>
-          </div>
-
-          {/* Right — live delivery feed */}
-          <div className="order-3 flex justify-center lg:order-3">
-            <LiveDeliveryPanel />
-          </div>
         </div>
       </div>
     </section>

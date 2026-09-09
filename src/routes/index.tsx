@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/header";
 import { Reveal } from "@/components/reveal";
 import { HeroSection } from "@/components/hero-section";
+import { LiveDeliverySection } from "@/components/live-delivery-section";
 import { LogoCloud } from "@/components/logo-cloud";
 import { WhyRay } from "@/components/why-ray";
 import { RequirementsFlow } from "@/components/requirements-flow";
@@ -37,6 +38,7 @@ function Home() {
       <Header />
       <main className="relative z-10">
         <HeroSection />
+        <LiveDeliverySection />
         <Reveal>
           <LogoCloud />
         </Reveal>
