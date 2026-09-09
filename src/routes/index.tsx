@@ -1,0 +1,68 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { Header } from "@/components/header";
+import { Reveal } from "@/components/reveal";
+import { HeroSection } from "@/components/hero-section";
+import { LogoCloud } from "@/components/logo-cloud";
+import { WhyRay } from "@/components/why-ray";
+import { RequirementsFlow } from "@/components/requirements-flow";
+import { DemandEngine } from "@/components/demand-engine";
+import { Testimonials } from "@/components/testimonials";
+import { Comparison } from "@/components/comparison";
+import { FAQ } from "@/components/faq";
+import { FinalCTA } from "@/components/final-cta";
+import { Footer } from "@/components/footer";
+
+const title = "Anchor | Containers as a Service for Agents";
+const description =
+  "Deploy and scale AI agents effortlessly with Anchor. Container infrastructure built for autonomous systems.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
+});
+
+function Home() {
+  return (
+    <div className="relative min-h-screen">
+      <Header />
+      <main className="relative z-10">
+        <HeroSection />
+        <Reveal>
+          <LogoCloud />
+        </Reveal>
+        <Reveal>
+          <WhyRay />
+        </Reveal>
+        <Reveal>
+          <RequirementsFlow />
+        </Reveal>
+        <Reveal>
+          <DemandEngine />
+        </Reveal>
+        <Reveal>
+          <Testimonials />
+        </Reveal>
+        <Reveal>
+          <Comparison />
+        </Reveal>
+        <Reveal>
+          <FAQ />
+        </Reveal>
+        <Reveal>
+          <FinalCTA />
+        </Reveal>
+      </main>
+      <Footer />
+    </div>
+  );
+}

@@ -1,0 +1,622 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Base palette - baltic-sea (light theme scale: low = ink, high = paper) */
+  --color-baltic-sea-50: oklch(21% 0.018 285);
+  --color-baltic-sea-100: oklch(25% 0.017 285);
+  --color-baltic-sea-200: oklch(33% 0.015 285);
+  --color-baltic-sea-300: oklch(47% 0.013 285);
+  --color-baltic-sea-400: oklch(55% 0.012 285);
+  --color-baltic-sea-500: oklch(66% 0.01 285);
+  --color-baltic-sea-600: oklch(80% 0.008 285);
+  --color-baltic-sea-700: oklch(89.5% 0.006 285);
+  --color-baltic-sea-800: oklch(95% 0.005 285);
+  --color-baltic-sea-900: oklch(98% 0.004 285);
+  --color-baltic-sea-950: oklch(99.4% 0.003 285);
+
+  /* Ink tones kept for the few intentionally dark areas (footer, CTA band) */
+  --color-ink-900: oklch(24% 0.02 285);
+  --color-ink-800: oklch(30% 0.02 285);
+
+  /* Keppel accent palette - deepened so it reads on light paper */
+  --color-keppel-50: oklch(98.4% 0.012 181);
+  --color-keppel-100: oklch(95.5% 0.028 179);
+  --color-keppel-200: oklch(91% 0.05 178);
+  --color-keppel-300: oklch(64% 0.105 179);
+  --color-keppel-400: oklch(56% 0.115 180);
+  --color-keppel-500: oklch(50% 0.11 180.5);
+  --color-keppel-600: oklch(44% 0.095 181);
+  --color-keppel-700: oklch(38% 0.08 182.5);
+  --color-keppel-800: oklch(90% 0.045 179);
+  --color-keppel-900: oklch(94% 0.03 179);
+  --color-keppel-950: oklch(97.5% 0.018 180);
+
+  /* Soft off-white page background */
+  --background: oklch(98.6% 0.004 250);
+  --foreground: var(--color-baltic-sea-100);
+  --card: oklch(100% 0 0);
+  --card-foreground: var(--color-baltic-sea-100);
+  --popover: var(--color-baltic-sea-900);
+  --popover-foreground: var(--color-baltic-sea-100);
+  --primary: var(--color-baltic-sea-100);
+  --primary-foreground: var(--color-baltic-sea-950);
+  --secondary: var(--color-baltic-sea-800);
+  --secondary-foreground: var(--color-baltic-sea-200);
+  --muted: var(--color-baltic-sea-800);
+  --muted-foreground: var(--color-baltic-sea-400);
+  /* Updated accent to use keppel */
+  --accent: var(--color-keppel-500);
+  --accent-foreground: var(--color-keppel-950);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: var(--color-baltic-sea-700);
+  --input: var(--color-baltic-sea-800);
+  --ring: var(--color-keppel-500);
+  --chart-1: var(--color-keppel-400);
+  --chart-2: var(--color-keppel-500);
+  --chart-3: var(--color-baltic-sea-400);
+  --chart-4: var(--color-baltic-sea-500);
+  --chart-5: var(--color-baltic-sea-600);
+  --radius: 0.75rem;
+  --sidebar: var(--color-baltic-sea-900);
+  --sidebar-foreground: var(--color-baltic-sea-100);
+  --sidebar-primary: var(--color-keppel-400);
+  --sidebar-primary-foreground: var(--color-keppel-950);
+  --sidebar-accent: var(--color-baltic-sea-800);
+  --sidebar-accent-foreground: var(--color-baltic-sea-100);
+  --sidebar-border: var(--color-baltic-sea-700);
+  --sidebar-ring: var(--color-keppel-500);
+
+  /* Soft light-theme inner shading */
+  --bento-shadow: inset 0 -20px 80px -20px #0f172a0a;
+}
+
+/* Intentionally dark sections (footer, contrast bands) keep the original
+   deep palette by re-declaring the palette variables locally. */
+.surface-dark {
+  --color-baltic-sea-50: oklch(97.48% 0.0 301.43);
+  --color-baltic-sea-100: oklch(94.8% 0.01 297.72);
+  --color-baltic-sea-200: oklch(88.34% 0.01 296.33);
+  --color-baltic-sea-300: oklch(70% 0.02 291.24);
+  --color-baltic-sea-400: oklch(62% 0.02 292.35);
+  --color-baltic-sea-500: oklch(55% 0.02 292.76);
+  --color-baltic-sea-600: oklch(38% 0.03 293.15);
+  --color-baltic-sea-700: oklch(32% 0.03 295.15);
+  --color-baltic-sea-800: oklch(27% 0.03 293.63);
+  --color-baltic-sea-900: oklch(20% 0.02 294.89);
+  --color-baltic-sea-950: oklch(16% 0.015 296.75);
+
+  --color-keppel-50: oklch(98.08% 0.01 181.42);
+  --color-keppel-100: oklch(93.79% 0.03 177.17);
+  --color-keppel-200: oklch(87.75% 0.06 177.32);
+  --color-keppel-300: oklch(79.68% 0.09 178.36);
+  --color-keppel-400: oklch(70.64% 0.1 179.4);
+  --color-keppel-500: oklch(67.55% 0.11 179.75);
+  --color-keppel-600: oklch(52.92% 0.08 180.79);
+  --color-keppel-700: oklch(45.58% 0.07 182.55);
+  --color-keppel-800: oklch(39.55% 0.05 182.73);
+  --color-keppel-900: oklch(35.39% 0.04 183.99);
+  --color-keppel-950: oklch(25.12% 0.03 188.72);
+
+  --background: oklch(18% 0.018 295);
+  --foreground: var(--color-baltic-sea-100);
+  --card: oklch(21% 0.02 295);
+  --card-foreground: var(--color-baltic-sea-100);
+  --muted-foreground: var(--color-baltic-sea-400);
+  --border: var(--color-baltic-sea-700);
+
+  background-color: oklch(18% 0.018 295);
+  color: var(--color-baltic-sea-100);
+}
+
+/* Softer dark variant (footer): lighter slate, less heavy than the CTA band */
+.surface-soft-dark {
+  --color-baltic-sea-50: oklch(97.48% 0.0 301.43);
+  --color-baltic-sea-100: oklch(94.8% 0.01 297.72);
+  --color-baltic-sea-200: oklch(88.34% 0.01 296.33);
+  --color-baltic-sea-300: oklch(70% 0.02 291.24);
+  --color-baltic-sea-400: oklch(62% 0.02 292.35);
+  --color-baltic-sea-500: oklch(55% 0.02 292.76);
+  --color-baltic-sea-600: oklch(38% 0.03 293.15);
+  --color-baltic-sea-700: oklch(32% 0.03 295.15);
+  --color-baltic-sea-800: oklch(27% 0.03 293.63);
+  --color-baltic-sea-900: oklch(20% 0.02 294.89);
+  --color-baltic-sea-950: oklch(16% 0.015 296.75);
+
+  --color-keppel-50: oklch(98.08% 0.01 181.42);
+  --color-keppel-100: oklch(93.79% 0.03 177.17);
+  --color-keppel-200: oklch(87.75% 0.06 177.32);
+  --color-keppel-300: oklch(79.68% 0.09 178.36);
+  --color-keppel-400: oklch(70.64% 0.1 179.4);
+  --color-keppel-500: oklch(67.55% 0.11 179.75);
+  --color-keppel-600: oklch(52.92% 0.08 180.79);
+  --color-keppel-700: oklch(45.58% 0.07 182.55);
+  --color-keppel-800: oklch(39.55% 0.05 182.73);
+  --color-keppel-900: oklch(35.39% 0.04 183.99);
+  --color-keppel-950: oklch(25.12% 0.03 188.72);
+
+  --background: oklch(32% 0.014 285);
+  --card: oklch(36% 0.014 285);
+  --card-foreground: var(--color-baltic-sea-100);
+
+  background-color: oklch(32% 0.014 285);
+  color: var(--color-baltic-sea-100);
+}
+
+
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Base palette theme colors */
+  --color-baltic-50: var(--color-baltic-sea-50);
+  --color-baltic-100: var(--color-baltic-sea-100);
+  --color-baltic-200: var(--color-baltic-sea-200);
+  --color-baltic-300: var(--color-baltic-sea-300);
+  --color-baltic-400: var(--color-baltic-sea-400);
+  --color-baltic-500: var(--color-baltic-sea-500);
+  --color-baltic-600: var(--color-baltic-sea-600);
+  --color-baltic-700: var(--color-baltic-sea-700);
+  --color-baltic-800: var(--color-baltic-sea-800);
+  --color-baltic-900: var(--color-baltic-sea-900);
+  --color-baltic-950: var(--color-baltic-sea-950);
+  --color-ink-900: var(--color-ink-900);
+  --color-ink-800: var(--color-ink-800);
+  /* Added keppel theme colors */
+  --color-keppel-50: var(--color-keppel-50);
+  --color-keppel-100: var(--color-keppel-100);
+  --color-keppel-200: var(--color-keppel-200);
+  --color-keppel-300: var(--color-keppel-300);
+  --color-keppel-400: var(--color-keppel-400);
+  --color-keppel-500: var(--color-keppel-500);
+  --color-keppel-600: var(--color-keppel-600);
+  --color-keppel-700: var(--color-keppel-700);
+  --color-keppel-800: var(--color-keppel-800);
+  --color-keppel-900: var(--color-keppel-900);
+  --color-keppel-950: var(--color-keppel-950);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Added overflow-x-hidden to html and body to prevent horizontal scroll */
+  html,
+  body {
+    @apply overflow-x-hidden;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Custom scrollbar styling - dark and subtle */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-baltic-sea-700);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-baltic-sea-600);
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-baltic-sea-700) transparent;
+  }
+}
+
+/* Adding float keyframe animation for FinalCTA floating dots */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-10px) translateX(5px);
+  }
+  50% {
+    transform: translateY(-5px) translateX(-5px);
+  }
+  75% {
+    transform: translateY(-15px) translateX(3px);
+  }
+}
+
+/* Adding infinite scroll keyframe animations for testimonials */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Seamless right-to-left marquee for the partner logo cloud */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Ambient background: slow drifting glow orbs */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-4vw, 8vh, 0) scale(0.94);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-7vw, -6vh, 0) scale(1.18);
+  }
+}
+
+@keyframes drift-c {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-50%, -7vh, 0) scale(1.1);
+  }
+}
+
+/* Ambient background: rising floating particles */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120px) translateX(14px);
+    opacity: 0;
+  }
+}
+
+/* Ambient background: gentle pulsing opacity */
+@keyframes ambient-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Hero: slow rotating aurora spotlight */
+@keyframes hero-spotlight {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(180deg) scale(1.15);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) scale(1);
+  }
+}
+
+/* Hero: horizontal light beam sweep */
+@keyframes beam-sweep {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+}
+
+@keyframes career-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes career-spin {
+  to { transform: rotate(360deg); }
+}
+
+.careers-grid {
+  background-image:
+    linear-gradient(color-mix(in oklch, var(--color-baltic-sea-700) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--color-baltic-sea-700) 35%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 20%, transparent 78%);
+}
+
+.career-path {
+  fill: none;
+  stroke: var(--color-keppel-700);
+  stroke-width: 1.5;
+  stroke-dasharray: 7 9;
+  opacity: 0.7;
+}
+
+.career-path-delay { opacity: 0.45; }
+.career-signal { fill: var(--color-keppel-300); filter: none; }
+.career-signal-warm { fill: var(--color-baltic-sea-100); }
+.career-node { animation: career-float 4s ease-in-out infinite; }
+.career-spin { animation: career-spin 18s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .career-node,
+  .career-spin { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-animate,
+  .hero-animate {
+    animation: none !important;
+  }
+}
+
+/* Insurance: conveyor lane drift */
+@keyframes lane-drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Insurance: vertical scanner sweep */
+@keyframes scan-sweep {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(var(--scan-distance, 220px)); }
+  100% { transform: translateX(0); }
+}
+
+/* Insurance: verification stamp pop */
+@keyframes stamp-pop {
+  0%, 62% { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+  70% { opacity: 1; transform: scale(1.12) rotate(-6deg); }
+  86% { opacity: 1; transform: scale(1) rotate(-6deg); }
+  100% { opacity: 0; transform: scale(1) rotate(-6deg); }
+}
+
+/* Insurance: ledger row tick-in */
+@keyframes ledger-tick {
+  0%, 10% { opacity: 0.25; transform: translateX(-6px); }
+  20%, 90% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0.25; transform: translateX(-6px); }
+}
+
+/* Insurance: EKG / draw-on stroke */
+@keyframes stroke-draw {
+  0% { stroke-dashoffset: 600; }
+  60% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Insurance: slow dial rotation */
+@keyframes dial-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insurance-animate,
+  .insurance-animate * {
+    animation: none !important;
+  }
+}
+
+/* Home services: homeowner pin dropping onto the map */
+@keyframes pin-drop {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.7); }
+  14% { opacity: 1; transform: translateY(0) scale(1.08); }
+  22% { transform: translateY(0) scale(1); }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+
+/* Home services: buyer command center */
+@keyframes buyer-radar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes buyer-match {
+  0%, 12% { opacity: 0.35; transform: scale(0.75); }
+  24%, 82% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.35; transform: scale(0.75); }
+}
+
+@keyframes buyer-ring {
+  0%, 16% { opacity: 0; transform: scale(0.55); }
+  28% { opacity: 0.7; }
+  52%, 100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes buyer-passport {
+  0%, 8% { opacity: 0.55; transform: translateX(-14px); }
+  18%, 88% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0.55; transform: translateX(14px); }
+}
+
+@keyframes buyer-check {
+  0%, 12% { opacity: 0.28; transform: translateX(-5px); }
+  24%, 82% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0.28; }
+}
+
+@keyframes buyer-scan {
+  from { transform: translateX(0); opacity: 0; }
+  15%, 85% { opacity: 0.8; }
+  to { transform: translateX(460px); opacity: 0; }
+}
+
+@keyframes buyer-signal {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.buyer-radar-sweep { animation: buyer-radar 5s linear infinite; transform-origin: center; }
+.buyer-match-node { animation: buyer-match 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.buyer-match-ring { animation: buyer-ring 6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.buyer-passport { animation: buyer-passport 6s ease-in-out infinite; }
+.buyer-checkpoint { animation: buyer-check 4.8s ease-in-out infinite; }
+.buyer-scan-line { animation: buyer-scan 4.5s ease-in-out infinite; }
+.buyer-signal { animation: buyer-signal 1.8s linear infinite; }
+.buyer-phone-ring { animation: pulse 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-animate,
+  .home-animate * {
+    animation: none !important;
+  }
+}
+
+/* ---- Neo glow surfaces (home page highlights) ---- */
+.neo-glow {
+  position: relative;
+  background:
+    linear-gradient(180deg, #ffffff 0%, oklch(99% 0.008 180) 100%);
+  border-color: oklch(92% 0.02 190);
+  box-shadow:
+    0 1px 0 0 #ffffff inset,
+    0 -18px 60px -28px oklch(70% 0.09 180 / 0.35) inset,
+    0 18px 40px -26px oklch(45% 0.06 250 / 0.35),
+    0 0 0 1px oklch(95% 0.02 185);
+  transition: box-shadow 400ms ease, transform 400ms ease, border-color 400ms ease;
+}
+
+.neo-glow::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  background: radial-gradient(120% 80% at 50% 0%, oklch(70% 0.1 180 / 0.16), transparent 60%);
+}
+
+.neo-glow:hover {
+  transform: translateY(-3px);
+  border-color: oklch(80% 0.07 180);
+  box-shadow:
+    0 1px 0 0 #ffffff inset,
+    0 -22px 70px -26px oklch(70% 0.1 180 / 0.45) inset,
+    0 26px 55px -26px oklch(45% 0.07 250 / 0.4),
+    0 0 0 1px oklch(88% 0.05 182),
+    0 0 34px -6px oklch(70% 0.11 180 / 0.45);
+}
+
+.neo-glow:hover::after { opacity: 1; }
+
+/* Softly glowing accent tile (icons, small chips) */
+.neo-glow-tile {
+  box-shadow:
+    0 0 0 1px oklch(92% 0.04 182),
+    0 8px 22px -14px oklch(60% 0.1 180 / 0.55),
+    0 0 20px -6px oklch(70% 0.11 180 / 0.4);
+  transition: box-shadow 350ms ease, transform 350ms ease;
+}
+
+.group:hover .neo-glow-tile,
+.neo-glow-tile:hover {
+  box-shadow:
+    0 0 0 1px oklch(84% 0.06 182),
+    0 12px 28px -14px oklch(55% 0.11 180 / 0.6),
+    0 0 30px -4px oklch(70% 0.12 180 / 0.6);
+}
+
+/* Glowing section band used behind key home blocks */
+.neo-glow-band {
+  position: relative;
+  border-radius: 2rem;
+  background: linear-gradient(180deg, oklch(99.5% 0.004 200) 0%, oklch(98% 0.012 185) 100%);
+  box-shadow:
+    0 1px 0 0 #ffffff inset,
+    0 30px 80px -60px oklch(45% 0.07 250 / 0.55),
+    0 0 0 1px oklch(94% 0.02 185);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-glow:hover { transform: none; }
+}

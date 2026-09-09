@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 72" role="img" aria-label="Trustpilot">
+  <rect x="0" y="0" width="200" height="72" rx="14" fill="#141A22"/>
+  <path fill="#00B67A" d="m36 16 6.7 13.6 15 2.2-10.9 10.6 2.6 15-13.4-7-13.4 7 2.6-15L14.3 31.8l15-2.2z"/>
+  <path fill="#00734A" d="m46.8 42.4 2.6 15-13.4-7z"/>
+  <text x="66" y="46" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700">Trustpilot</text>
+</svg>

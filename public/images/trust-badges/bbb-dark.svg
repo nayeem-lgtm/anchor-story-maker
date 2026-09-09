@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 72" role="img" aria-label="BBB Accredited Business">
+  <rect x="0" y="0" width="200" height="72" rx="14" fill="#141A22"/>
+  <rect x="16" y="16" width="42" height="42" rx="6" fill="#1391CD"/>
+  <path d="M41 21h8l-6 8h6L34 44h6l-8 9 2.6-13H28l11-15h-4z" fill="#FFFFFF"/>
+  <text x="68" y="32" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="800">BBB</text>
+  <text x="68" y="45" fill="#4FC3F7" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700">ACCREDITED</text>
+  <text x="68" y="56" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700">BUSINESS</text>
+</svg>
