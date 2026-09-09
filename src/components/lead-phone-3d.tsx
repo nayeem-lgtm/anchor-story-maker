@@ -85,43 +85,43 @@ export function LeadPhone3D() {
           animation: "phone-float 11s ease-in-out infinite",
         }}
       >
-        {/* Titanium frame */}
+        {/* Pearl titanium frame */}
         <div
           className="relative rounded-[2.9rem] p-[2px]"
           style={{
             background:
-              "linear-gradient(145deg, var(--color-keppel-100) 0%, var(--color-keppel-500) 18%, var(--color-baltic-sea-100) 42%, var(--color-keppel-700) 62%, var(--color-baltic-sea-800) 82%, var(--color-baltic-sea-200) 100%)",
+              "linear-gradient(145deg, var(--color-baltic-sea-950) 0%, var(--color-keppel-200) 22%, var(--color-baltic-sea-700) 48%, var(--color-keppel-300) 67%, var(--color-baltic-sea-950) 100%)",
             boxShadow:
-              "0 50px 90px -32px color-mix(in oklch, var(--color-baltic-sea-50) 78%, transparent), 0 0 70px -24px color-mix(in oklch, var(--color-keppel-500) 55%, transparent)",
+              "0 44px 70px -30px color-mix(in oklch, var(--color-keppel-500) 34%, transparent), 0 0 0 1px color-mix(in oklch, var(--color-keppel-300) 24%, transparent)",
           }}
         >
           {/* Side buttons */}
           <span
             aria-hidden="true"
-            className="absolute -left-[3px] top-[22%] h-7 w-[3px] rounded-l-sm"
-            style={{ background: "linear-gradient(to right, var(--color-keppel-200), var(--color-baltic-sea-100))" }}
+             className="absolute -left-[3px] top-[22%] h-7 w-[3px] rounded-l-sm"
+             style={{ background: "linear-gradient(to right, var(--color-keppel-300), var(--color-baltic-sea-800))" }}
           />
           <span
             aria-hidden="true"
             className="absolute -left-[3px] top-[32%] h-12 w-[3px] rounded-l-sm"
-            style={{ background: "linear-gradient(to right, var(--color-keppel-200), var(--color-baltic-sea-100))" }}
+             style={{ background: "linear-gradient(to right, var(--color-keppel-300), var(--color-baltic-sea-800))" }}
           />
           <span
             aria-hidden="true"
             className="absolute -left-[3px] top-[47%] h-12 w-[3px] rounded-l-sm"
-            style={{ background: "linear-gradient(to right, var(--color-keppel-200), var(--color-baltic-sea-100))" }}
+             style={{ background: "linear-gradient(to right, var(--color-keppel-300), var(--color-baltic-sea-800))" }}
           />
           <span
             aria-hidden="true"
             className="absolute -right-[3px] top-[36%] h-16 w-[3px] rounded-r-sm"
-            style={{ background: "linear-gradient(to left, var(--color-keppel-200), var(--color-baltic-sea-100))" }}
+             style={{ background: "linear-gradient(to left, var(--color-keppel-300), var(--color-baltic-sea-800))" }}
           />
 
           {/* Inner bezel */}
-          <div className="rounded-[2.8rem] bg-[var(--color-baltic-sea-50)] p-[7px]">
+          <div className="rounded-[2.8rem] bg-[var(--color-baltic-sea-950)] p-[7px]">
             <div
               className="relative aspect-[9/19.5] overflow-hidden rounded-[2.4rem]"
-               style={{ background: "var(--color-baltic-sea-100)" }}
+               style={{ background: "var(--color-keppel-50)" }}
             >
               {/* Wallpaper */}
               <div
@@ -129,7 +129,7 @@ export function LeadPhone3D() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(130% 75% at 50% -12%, var(--color-keppel-500) 0%, transparent 62%), radial-gradient(110% 65% at 18% 112%, var(--color-keppel-700) 0%, transparent 66%)",
+                    "radial-gradient(130% 75% at 50% -12%, var(--color-keppel-200) 0%, transparent 64%), radial-gradient(110% 65% at 18% 112%, var(--color-keppel-100) 0%, transparent 68%), linear-gradient(180deg, var(--color-keppel-50), var(--color-baltic-sea-950))",
                 }}
               />
 
@@ -139,12 +139,12 @@ export function LeadPhone3D() {
                 className="pointer-events-none absolute inset-0 z-30"
                 style={{
                   background:
-                    "linear-gradient(118deg, color-mix(in oklch, var(--color-keppel-50) 16%, transparent) 0%, color-mix(in oklch, var(--color-keppel-50) 4%, transparent) 26%, transparent 46%, transparent 72%, color-mix(in oklch, var(--color-keppel-50) 7%, transparent) 100%)",
+                    "linear-gradient(118deg, color-mix(in oklch, var(--card) 55%, transparent) 0%, color-mix(in oklch, var(--card) 12%, transparent) 28%, transparent 48%, transparent 74%, color-mix(in oklch, var(--card) 24%, transparent) 100%)",
                 }}
               />
 
               {/* Status bar */}
-              <div className="relative z-20 flex items-center justify-between px-6 pt-3.5 text-[10px] font-semibold text-white">
+              <div className="relative z-20 flex items-center justify-between px-6 pt-3.5 text-[10px] font-semibold text-[var(--color-baltic-sea-100)]">
                 <span className="tracking-tight">9:41</span>
                 <span className="flex items-center gap-1 opacity-90">
                   <CellSignalFull size={12} weight="fill" aria-hidden="true" />
@@ -156,44 +156,44 @@ export function LeadPhone3D() {
               {/* Dynamic island */}
               <div
                 aria-hidden="true"
-                className="absolute left-1/2 top-2.5 z-40 flex h-[26px] w-[86px] -translate-x-1/2 items-center justify-end rounded-full bg-[var(--color-baltic-sea-50)] pr-2.5"
+                 className="absolute left-1/2 top-2.5 z-40 flex h-[26px] w-[86px] -translate-x-1/2 items-center justify-end rounded-full bg-[var(--color-baltic-sea-100)] pr-2.5"
               >
-                <span className="h-[7px] w-[7px] rounded-full bg-[#0d1a1c] ring-1 ring-white/10" />
+                 <span className="h-[7px] w-[7px] rounded-full bg-[var(--color-keppel-700)] ring-1 ring-[var(--color-keppel-200)]/20" />
               </div>
 
               {/* Lock-screen content */}
               <div className="relative z-20 px-3 pb-4">
                 <div className="mt-7 text-center">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/50">
+                   <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-keppel-700)]/65">
                     Wednesday, Sep 10
                   </p>
-                  <p className="mt-0.5 text-4xl font-light leading-none text-white">9:41</p>
+                   <p className="mt-0.5 text-4xl font-light leading-none text-[var(--color-baltic-sea-100)]">9:41</p>
                 </div>
 
                 {/* Incoming call card */}
-                <div className="mt-4 rounded-2xl border border-white/10 bg-white/10 p-2.5 backdrop-blur-md">
+                 <div className="mt-4 rounded-2xl border border-[var(--color-keppel-200)]/80 bg-[var(--card)]/75 p-2.5 shadow-sm backdrop-blur-md">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="hero-animate flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-keppel-500)] text-white"
+                       className="hero-animate flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-keppel-500)] text-[var(--color-keppel-50)]"
                       style={{ animation: "phone-pulse 1.6s ease-in-out infinite" }}
                       aria-hidden="true"
                     >
                       <Phone size={16} weight="fill" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[11px] font-semibold text-white">
+                       <span className="block truncate text-[11px] font-semibold text-[var(--color-baltic-sea-100)]">
                         RAY Advertising
                       </span>
-                      <span className="block truncate text-[10px] text-white/60">
+                       <span className="block truncate text-[10px] text-[var(--color-baltic-sea-300)]">
                         Incoming call · routing to buyer
                       </span>
                     </span>
                   </div>
                   <div className="mt-2.5 flex gap-2">
-                    <span className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#ff3b30] py-1.5 text-[10px] font-semibold text-white">
+                     <span className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[var(--phone-decline)] py-1.5 text-[10px] font-semibold text-[var(--color-keppel-50)]">
                       <PhoneX size={11} weight="fill" aria-hidden="true" /> Decline
                     </span>
-                    <span className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#34c759] py-1.5 text-[10px] font-semibold text-white">
+                     <span className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[var(--phone-accept)] py-1.5 text-[10px] font-semibold text-[var(--color-keppel-50)]">
                       <Phone size={11} weight="fill" aria-hidden="true" /> Accept
                     </span>
                   </div>
@@ -204,26 +204,26 @@ export function LeadPhone3D() {
                   {notifs.map((n, i) => (
                     <li
                       key={n.id}
-                      className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.08] px-2 py-2 backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-500"
+                       className="flex items-center gap-2 rounded-2xl border border-[var(--color-keppel-200)]/65 bg-[var(--card)]/70 px-2 py-2 shadow-sm backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-500"
                       style={{ opacity: Math.max(0.45, 1 - i * 0.22) }}
                     >
                       <span
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
                           n.kind === "call"
-                            ? "bg-[var(--color-keppel-500)] text-white"
-                            : "bg-white/15 text-[var(--color-keppel-200)]"
+                             ? "bg-[var(--color-keppel-500)] text-[var(--color-keppel-50)]"
+                             : "bg-[var(--color-keppel-100)] text-[var(--color-keppel-600)]"
                         }`}
                         aria-hidden="true"
                       >
                         <n.icon size={14} weight="fill" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[10px] font-semibold text-white">
+                         <span className="block truncate text-[10px] font-semibold text-[var(--color-baltic-sea-100)]">
                           {n.title}
                         </span>
-                        <span className="block truncate text-[9px] text-white/60">{n.body}</span>
+                         <span className="block truncate text-[9px] text-[var(--color-baltic-sea-300)]">{n.body}</span>
                       </span>
-                      <span className="shrink-0 text-[9px] text-white/40">{n.time}</span>
+                       <span className="shrink-0 text-[9px] text-[var(--color-baltic-sea-400)]">{n.time}</span>
                     </li>
                   ))}
                 </ul>
@@ -232,7 +232,7 @@ export function LeadPhone3D() {
               {/* Home indicator */}
               <div
                 aria-hidden="true"
-                className="absolute bottom-2 left-1/2 z-30 h-[4px] w-[92px] -translate-x-1/2 rounded-full bg-white/70"
+                 className="absolute bottom-2 left-1/2 z-30 h-[4px] w-[92px] -translate-x-1/2 rounded-full bg-[var(--color-baltic-sea-300)]/55"
               />
             </div>
           </div>

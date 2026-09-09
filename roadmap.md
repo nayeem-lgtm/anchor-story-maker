@@ -8,3 +8,5 @@
 - [x] Match the 3D phone to the RAY color palette
 - [x] Replace the partner marquee with a custom signal network
 - [x] Verify the refreshed homepage across desktop and mobile
+- [x] Brighten the phone with a pearl-and-teal interface
+- [x] Replace the oversized partner network with a compact logo rail
