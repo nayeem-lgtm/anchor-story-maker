@@ -5,3 +5,6 @@
 - [x] Add the role-aware application form
 - [x] Add Careers to site navigation
 - [x] Verify desktop, mobile, and form behavior
+- [x] Match the 3D phone to the RAY color palette
+- [x] Replace the partner marquee with a custom signal network
+- [x] Verify the refreshed homepage across desktop and mobile

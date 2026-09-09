@@ -13,9 +13,9 @@ import { FAQ } from "@/components/faq";
 import { FinalCTA } from "@/components/final-cta";
 import { Footer } from "@/components/footer";
 
-const title = "Anchor | Containers as a Service for Agents";
+const title = "RAY Advertising | High-Intent Leads & Calls";
 const description =
-  "Deploy and scale AI agents effortlessly with Anchor. Container infrastructure built for autonomous systems.";
+  "Grow with high-intent leads and inbound calls from RAY Advertising, built around quality, compliance, and measurable performance.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
