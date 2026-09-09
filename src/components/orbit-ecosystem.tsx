@@ -14,7 +14,7 @@ import medicariansLogo from "@/assets/conf-medicarians.png.asset.json";
 import sbcEventsLogo from "@/assets/conf-sbc-events.png.asset.json";
 import sigmaLogo from "@/assets/conf-sigma.png.asset.json";
 import tesAffiliateLogo from "@/assets/conf-tes-affiliate.png.asset.json";
-import rayLogo from "@/assets/ray-advertising-logo.png.asset.json";
+import rayLogo from "@/assets/ray-logo-site.png";
 
 interface OrbitLogo {
   src: string;
@@ -149,7 +149,7 @@ export function OrbitEcosystem() {
       {/* Center Ray logo */}
       <div className="absolute left-1/2 top-1/2 z-10 flex h-[21%] w-[21%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white shadow-lg">
         <img
-          src={rayLogo.url}
+          src={rayLogo}
           alt="RAY Advertising"
           className="h-auto w-[82%] object-contain"
           loading="lazy"
