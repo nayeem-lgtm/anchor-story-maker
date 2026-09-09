@@ -13,3 +13,4 @@
 - [x] Replace the hero phone with an animated global traffic map
 - [x] Move the global traffic map into the hero background and center the message
 - [x] Move live lead delivery into the section directly after the hero
+- [x] Replace the site branding with the supplied RAY logo and matching favicon

@@ -1,6 +1,6 @@
 import { LinkedinLogo, FacebookLogo, InstagramLogo, XLogo } from "@phosphor-icons/react/dist/ssr"
 import offervaultBadge from "@/assets/offervault-badge.asset.json"
-const rayLogoUrl = "/images/ray-logo.png"
+import rayLogo from "@/assets/ray-advertising-logo.png.asset.json"
 
 const SOCIALS = [
   { icon: LinkedinLogo, label: "LinkedIn", href: "https://linkedin.com/company/rayadvertising", color: "#0A66C2", bg: "#E8F4FD" },
@@ -66,7 +66,7 @@ export function Footer() {
         {/* Main grid — clean, no boxes */}
         <div className="grid gap-12 border-t border-[var(--color-baltic-sea-700)] pt-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <img src={rayLogoUrl} alt="RAY Advertising" className="h-14 w-auto object-contain" />
+            <img src={rayLogo.url} alt="RAY Advertising" className="h-16 w-auto max-w-[180px] object-contain" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-[var(--color-baltic-sea-300)]">
               High intent. High impact. Connecting real consumer demand with businesses ready to serve it.
             </p>
