@@ -27,7 +27,7 @@ export function HeroSection() {
           width={816}
           height={816}
           loading="lazy"
-          className="hero-animate absolute bottom-[20%] left-[2%] hidden h-32 w-32 opacity-75 drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] lg:block xl:h-40 xl:w-40"
+          className="hero-animate absolute bottom-[3%] left-[13%] hidden h-32 w-32 opacity-75 drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] lg:block xl:h-40 xl:w-40"
           style={{ animation: "glass-drift 13s ease-in-out infinite" }}
         />
         <img
@@ -36,7 +36,7 @@ export function HeroSection() {
           width={816}
           height={816}
           loading="lazy"
-          className="hero-animate absolute bottom-[16%] right-[2%] hidden h-24 w-24 opacity-75 drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] lg:block xl:h-32 xl:w-32"
+          className="hero-animate absolute bottom-[3%] right-[12%] hidden h-24 w-24 opacity-75 drop-shadow-[0_20px_40px_rgba(0,0,0,0.12)] lg:block xl:h-32 xl:w-32"
           style={{ animation: "glass-drift 16s ease-in-out 1.5s infinite" }}
         />
 
