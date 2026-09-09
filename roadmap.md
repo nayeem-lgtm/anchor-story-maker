@@ -7,4 +7,4 @@
 - [x] Verify desktop, mobile, and form behavior
 - [x] Match the 3D phone to the RAY color palette
 - [x] Replace the partner marquee with a custom signal network
-- [ ] Verify the refreshed homepage across desktop and mobile
+- [x] Verify the refreshed homepage across desktop and mobile
