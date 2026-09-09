@@ -14,3 +14,4 @@
 - [x] Move the global traffic map into the hero background and center the message
 - [x] Move live lead delivery into the section directly after the hero
 - [x] Replace the site branding with the supplied RAY logo and matching favicon
+- [x] Recolor the supplied RAY logo to the website's Baltic Sea and Keppel palette

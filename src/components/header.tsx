@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Lightning, CaretDown, List, X } from "@phosphor-icons/react/dist/ssr"
-import rayLogo from "@/assets/ray-advertising-logo.png.asset.json"
+import rayLogo from "@/assets/ray-logo-site.png"
 
 const VERTICALS = [
   { label: "Insurance", slug: "insurance" },
@@ -65,7 +65,7 @@ export function Header() {
         <div className="mx-auto flex h-24 max-w-[1400px] items-center justify-between px-2.5 sm:px-6 lg:px-12">
           {/* Logo */}
           <a href="/" className="flex items-center" aria-label="RAY Advertising home">
-            <img src={rayLogo.url} alt="RAY Advertising" className="h-16 w-auto max-w-[150px] object-contain sm:h-20 sm:max-w-[180px]" />
+            <img src={rayLogo} alt="RAY Advertising" className="h-16 w-auto max-w-[150px] object-contain sm:h-20 sm:max-w-[180px]" />
           </a>
 
           {/* Desktop navigation */}
