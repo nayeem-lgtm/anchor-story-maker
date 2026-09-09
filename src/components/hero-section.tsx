@@ -75,9 +75,6 @@ export function HeroSection() {
               }}
             />
 
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-keppel-400)]/30 bg-[var(--color-baltic-sea-900)]/60 px-3.5 py-1.5 font-mono text-[11px] tracking-widest text-[var(--color-keppel-300)] backdrop-blur-sm">
-              PERFORMANCE-DRIVEN ACQUISITION
-            </span>
 
             <h1 className="text-5xl font-bold leading-[1.05] tracking-tight text-balance text-[var(--color-baltic-sea-50)] sm:text-6xl lg:text-7xl">
               High Intent.
