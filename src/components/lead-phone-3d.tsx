@@ -1,167 +1,236 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Phone, UserPlus, ShieldCheck, SolarPanel, Stethoscope, Coins, Wrench, Car, type Icon } from "@phosphor-icons/react"
+import {
+  Phone,
+  ShieldCheck,
+  SolarPanel,
+  Stethoscope,
+  Coins,
+  Wrench,
+  Car,
+  CellSignalFull,
+  WifiHigh,
+  BatteryFull,
+  PhoneX,
+  type Icon,
+} from "@phosphor-icons/react"
 
 type Notif = {
   id: number
   icon: Icon
   title: string
   body: string
+  time: string
   kind: "call" | "lead"
 }
 
 const TEMPLATES: Omit<Notif, "id">[] = [
-  { icon: Phone, title: "Inbound call", body: "Final Expense · TX · 42s", kind: "call" },
-  { icon: SolarPanel, title: "New lead", body: "Solar · CA · verified", kind: "lead" },
-  { icon: Stethoscope, title: "Inbound call", body: "Medicare · AZ · 68s", kind: "call" },
-  { icon: Coins, title: "New lead", body: "Debt Relief · FL · verified", kind: "lead" },
-  { icon: Wrench, title: "New lead", body: "HVAC · OH · verified", kind: "lead" },
-  { icon: ShieldCheck, title: "Inbound call", body: "Insurance · GA · 55s", kind: "call" },
-  { icon: Car, title: "New lead", body: "Auto · NC · verified", kind: "lead" },
+  { icon: Phone, title: "Inbound call", body: "Final Expense · TX · 42s", time: "now", kind: "call" },
+  { icon: SolarPanel, title: "New lead", body: "Solar · CA · verified", time: "1m", kind: "lead" },
+  { icon: Stethoscope, title: "Inbound call", body: "Medicare · AZ · 68s", time: "2m", kind: "call" },
+  { icon: Coins, title: "New lead", body: "Debt Relief · FL · verified", time: "3m", kind: "lead" },
+  { icon: Wrench, title: "New lead", body: "HVAC · OH · verified", time: "4m", kind: "lead" },
+  { icon: ShieldCheck, title: "Inbound call", body: "Insurance · GA · 55s", time: "5m", kind: "lead" },
+  { icon: Car, title: "New lead", body: "Auto · NC · verified", time: "6m", kind: "lead" },
 ]
 
 export function LeadPhone3D() {
   const nextId = useRef(TEMPLATES.length)
   const [notifs, setNotifs] = useState<Notif[]>(() =>
-    TEMPLATES.slice(0, 4).map((t, i) => ({ ...t, id: i }))
+    TEMPLATES.slice(0, 3).map((t, i) => ({ ...t, id: i }))
   )
 
   useEffect(() => {
     const t = setInterval(() => {
       const tpl = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)]
       nextId.current += 1
-      setNotifs((prev) => [{ ...tpl, id: nextId.current }, ...prev].slice(0, 4))
-    }, 2200)
+      setNotifs((prev) => [{ ...tpl, id: nextId.current }, ...prev].slice(0, 3))
+    }, 2600)
     return () => clearInterval(t)
   }, [])
 
   return (
     <div
-      className="relative w-full max-w-[280px] select-none"
-      style={{ perspective: "1400px" }}
+      className="relative w-full max-w-[272px] select-none"
+      style={{ perspective: "1600px" }}
       aria-label="Live leads and calls arriving on a phone"
     >
       {/* Ambient glow behind the device */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[100px]"
         style={{
           background:
-            "radial-gradient(circle, color-mix(in oklch, var(--color-keppel-400) 32%, transparent) 0%, transparent 70%)",
+            "radial-gradient(circle, color-mix(in oklch, var(--color-keppel-400) 26%, transparent) 0%, transparent 70%)",
         }}
       />
 
-      {/* Orbiting ring signals */}
+      {/* Signal rings */}
       <div
         aria-hidden="true"
         className="hero-animate pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--color-keppel-400)]/20"
-        style={{ animation: "phone-ring 4.5s ease-out infinite" }}
+        style={{ animation: "phone-ring 5s ease-out infinite" }}
       />
       <div
         aria-hidden="true"
         className="hero-animate pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--color-keppel-400)]/20"
-        style={{ animation: "phone-ring 4.5s ease-out 2.2s infinite" }}
+        style={{ animation: "phone-ring 5s ease-out 2.5s infinite" }}
       />
 
       <div
         className="hero-animate relative will-change-transform"
         style={{
           transformStyle: "preserve-3d",
-          animation: "phone-float 9s ease-in-out infinite",
+          animation: "phone-float 11s ease-in-out infinite",
         }}
       >
-        {/* Device body — curved edges, glass sheen */}
+        {/* Titanium frame */}
         <div
-          className="relative rounded-[2.75rem] p-[3px]"
+          className="relative rounded-[2.9rem] p-[2px]"
           style={{
             background:
-              "linear-gradient(150deg, color-mix(in oklch, var(--color-keppel-300) 55%, transparent), color-mix(in oklch, var(--color-baltic-sea-800) 60%, transparent) 45%, color-mix(in oklch, var(--color-keppel-500) 45%, transparent))",
+              "linear-gradient(145deg, #dfe7e6 0%, #7d8b8a 18%, #2b3433 42%, #6f7d7c 62%, #cfd9d8 82%, #4b5554 100%)",
             boxShadow:
-              "0 45px 90px -30px rgba(0,0,0,0.75), 0 0 70px -20px color-mix(in oklch, var(--color-keppel-500) 60%, transparent)",
+              "0 50px 90px -32px rgba(0,0,0,0.8), 0 0 70px -24px color-mix(in oklch, var(--color-keppel-500) 55%, transparent)",
           }}
         >
-          <div className="relative overflow-hidden rounded-[2.6rem] bg-[var(--color-baltic-sea-950)]">
-            {/* screen curvature highlight */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20 rounded-[2.6rem]"
-              style={{
-                background:
-                  "linear-gradient(115deg, rgba(255,255,255,0.16) 0%, transparent 32%, transparent 68%, rgba(255,255,255,0.07) 100%)",
-              }}
-            />
+          {/* Side buttons */}
+          <span
+            aria-hidden="true"
+            className="absolute -left-[3px] top-[22%] h-7 w-[3px] rounded-l-sm"
+            style={{ background: "linear-gradient(to right, #9aa7a6, #3a4342)" }}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute -left-[3px] top-[32%] h-12 w-[3px] rounded-l-sm"
+            style={{ background: "linear-gradient(to right, #9aa7a6, #3a4342)" }}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute -left-[3px] top-[47%] h-12 w-[3px] rounded-l-sm"
+            style={{ background: "linear-gradient(to right, #9aa7a6, #3a4342)" }}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute -right-[3px] top-[36%] h-16 w-[3px] rounded-r-sm"
+            style={{ background: "linear-gradient(to left, #9aa7a6, #3a4342)" }}
+          />
 
-            {/* notch */}
-            <div className="relative z-10 flex justify-center pt-3">
-              <div className="h-1.5 w-16 rounded-full bg-[var(--color-baltic-sea-800)]" />
-            </div>
+          {/* Inner bezel */}
+          <div className="rounded-[2.8rem] bg-black p-[7px]">
+            <div className="relative aspect-[9/19.5] overflow-hidden rounded-[2.4rem] bg-[var(--color-baltic-sea-950)]">
+              {/* Wallpaper */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(120% 70% at 50% -10%, color-mix(in oklch, var(--color-keppel-700) 55%, transparent) 0%, transparent 60%), radial-gradient(100% 60% at 20% 110%, color-mix(in oklch, var(--color-keppel-900) 70%, transparent) 0%, transparent 65%)",
+                }}
+              />
 
-            {/* Screen */}
-            <div className="relative px-3.5 pb-5 pt-4">
-              <div className="mb-3 flex items-center justify-between px-1">
-                <span className="flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-[var(--color-keppel-300)]">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-keppel-400)] opacity-75" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--color-keppel-400)]" />
-                  </span>
-                  RAY DELIVERY
+              {/* Glass reflection */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-30"
+                style={{
+                  background:
+                    "linear-gradient(118deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 26%, transparent 46%, transparent 72%, rgba(255,255,255,0.06) 100%)",
+                }}
+              />
+
+              {/* Status bar */}
+              <div className="relative z-20 flex items-center justify-between px-6 pt-3.5 text-[10px] font-semibold text-white">
+                <span className="tracking-tight">9:41</span>
+                <span className="flex items-center gap-1 opacity-90">
+                  <CellSignalFull size={12} weight="fill" aria-hidden="true" />
+                  <WifiHigh size={12} weight="fill" aria-hidden="true" />
+                  <BatteryFull size={14} weight="fill" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-[10px] text-[var(--color-baltic-sea-500)]">now</span>
               </div>
 
-              <ul className="flex flex-col gap-2">
-                {notifs.map((n, i) => (
-                  <li
-                    key={n.id}
-                    className="flex items-center gap-2.5 rounded-2xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-900)]/70 px-2.5 py-2.5 backdrop-blur-sm animate-in fade-in slide-in-from-top-3 duration-500"
-                    style={{ opacity: Math.max(0.35, 1 - i * 0.2) }}
-                  >
+              {/* Dynamic island */}
+              <div
+                aria-hidden="true"
+                className="absolute left-1/2 top-2.5 z-40 flex h-[26px] w-[86px] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-2.5"
+              >
+                <span className="h-[7px] w-[7px] rounded-full bg-[#0d1a1c] ring-1 ring-white/10" />
+              </div>
+
+              {/* Lock-screen content */}
+              <div className="relative z-20 px-3 pb-4">
+                <div className="mt-7 text-center">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/50">
+                    Wednesday, Sep 10
+                  </p>
+                  <p className="mt-0.5 text-4xl font-light leading-none text-white">9:41</p>
+                </div>
+
+                {/* Incoming call card */}
+                <div className="mt-4 rounded-2xl border border-white/10 bg-white/10 p-2.5 backdrop-blur-md">
+                  <div className="flex items-center gap-2.5">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
-                        n.kind === "call"
-                          ? "bg-[var(--color-keppel-500)] text-[var(--color-keppel-950)]"
-                          : "bg-[var(--color-baltic-sea-800)] text-[var(--color-keppel-300)]"
-                      }`}
+                      className="hero-animate flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-keppel-500)] text-[var(--color-keppel-950)]"
+                      style={{ animation: "phone-pulse 1.6s ease-in-out infinite" }}
                       aria-hidden="true"
                     >
-                      <n.icon size={16} weight="fill" />
+                      <Phone size={16} weight="fill" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[11px] font-semibold text-[var(--color-baltic-sea-50)]">
-                        {n.title}
+                      <span className="block truncate text-[11px] font-semibold text-white">
+                        RAY Advertising
                       </span>
-                      <span className="block truncate text-[10px] text-[var(--color-baltic-sea-400)]">
-                        {n.body}
+                      <span className="block truncate text-[10px] text-white/60">
+                        Incoming call · routing to buyer
                       </span>
                     </span>
-                    {n.kind === "lead" && (
-                      <UserPlus
-                        size={12}
-                        weight="fill"
-                        className="ml-auto shrink-0 text-[var(--color-keppel-400)]"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </li>
-                ))}
-              </ul>
+                  </div>
+                  <div className="mt-2.5 flex gap-2">
+                    <span className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#ff3b30] py-1.5 text-[10px] font-semibold text-white">
+                      <PhoneX size={11} weight="fill" aria-hidden="true" /> Decline
+                    </span>
+                    <span className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#34c759] py-1.5 text-[10px] font-semibold text-white">
+                      <Phone size={11} weight="fill" aria-hidden="true" /> Accept
+                    </span>
+                  </div>
+                </div>
 
-              {/* Answer bar */}
-              <div className="mt-4 flex items-center justify-between rounded-2xl border border-[var(--color-keppel-400)]/30 bg-[var(--color-keppel-500)]/10 px-3 py-2.5">
-                <span className="text-[11px] font-medium text-[var(--color-keppel-300)]">
-                  Routing to buyer
-                </span>
-                <span
-                  className="hero-animate flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-keppel-500)] text-[var(--color-keppel-950)]"
-                  style={{ animation: "phone-pulse 1.8s ease-in-out infinite" }}
-                  aria-hidden="true"
-                >
-                  <Phone size={14} weight="fill" />
-                </span>
+                {/* Notification stack */}
+                <ul className="mt-2.5 flex flex-col gap-1.5">
+                  {notifs.map((n, i) => (
+                    <li
+                      key={n.id}
+                      className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.08] px-2 py-2 backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-500"
+                      style={{ opacity: Math.max(0.45, 1 - i * 0.22) }}
+                    >
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                          n.kind === "call"
+                            ? "bg-[var(--color-keppel-500)] text-[var(--color-keppel-950)]"
+                            : "bg-white/15 text-[var(--color-keppel-300)]"
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <n.icon size={14} weight="fill" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[10px] font-semibold text-white">
+                          {n.title}
+                        </span>
+                        <span className="block truncate text-[9px] text-white/60">{n.body}</span>
+                      </span>
+                      <span className="shrink-0 text-[9px] text-white/40">{n.time}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-[var(--color-baltic-sea-800)]" />
+              {/* Home indicator */}
+              <div
+                aria-hidden="true"
+                className="absolute bottom-2 left-1/2 z-30 h-[4px] w-[92px] -translate-x-1/2 rounded-full bg-white/70"
+              />
             </div>
           </div>
         </div>
