@@ -90,38 +90,38 @@ export function LeadPhone3D() {
           className="relative rounded-[2.9rem] p-[2px]"
           style={{
             background:
-              "linear-gradient(145deg, #dfe7e6 0%, #7d8b8a 18%, #2b3433 42%, #6f7d7c 62%, #cfd9d8 82%, #4b5554 100%)",
+              "linear-gradient(145deg, var(--color-keppel-100) 0%, var(--color-keppel-500) 18%, var(--color-baltic-sea-100) 42%, var(--color-keppel-700) 62%, var(--color-baltic-sea-800) 82%, var(--color-baltic-sea-200) 100%)",
             boxShadow:
-              "0 50px 90px -32px rgba(0,0,0,0.8), 0 0 70px -24px color-mix(in oklch, var(--color-keppel-500) 55%, transparent)",
+              "0 50px 90px -32px color-mix(in oklch, var(--color-baltic-sea-50) 78%, transparent), 0 0 70px -24px color-mix(in oklch, var(--color-keppel-500) 55%, transparent)",
           }}
         >
           {/* Side buttons */}
           <span
             aria-hidden="true"
             className="absolute -left-[3px] top-[22%] h-7 w-[3px] rounded-l-sm"
-            style={{ background: "linear-gradient(to right, #9aa7a6, #3a4342)" }}
+            style={{ background: "linear-gradient(to right, var(--color-keppel-200), var(--color-baltic-sea-100))" }}
           />
           <span
             aria-hidden="true"
             className="absolute -left-[3px] top-[32%] h-12 w-[3px] rounded-l-sm"
-            style={{ background: "linear-gradient(to right, #9aa7a6, #3a4342)" }}
+            style={{ background: "linear-gradient(to right, var(--color-keppel-200), var(--color-baltic-sea-100))" }}
           />
           <span
             aria-hidden="true"
             className="absolute -left-[3px] top-[47%] h-12 w-[3px] rounded-l-sm"
-            style={{ background: "linear-gradient(to right, #9aa7a6, #3a4342)" }}
+            style={{ background: "linear-gradient(to right, var(--color-keppel-200), var(--color-baltic-sea-100))" }}
           />
           <span
             aria-hidden="true"
             className="absolute -right-[3px] top-[36%] h-16 w-[3px] rounded-r-sm"
-            style={{ background: "linear-gradient(to left, #9aa7a6, #3a4342)" }}
+            style={{ background: "linear-gradient(to left, var(--color-keppel-200), var(--color-baltic-sea-100))" }}
           />
 
           {/* Inner bezel */}
-          <div className="rounded-[2.8rem] bg-black p-[7px]">
+          <div className="rounded-[2.8rem] bg-[var(--color-baltic-sea-50)] p-[7px]">
             <div
               className="relative aspect-[9/19.5] overflow-hidden rounded-[2.4rem]"
-              style={{ background: "#08120f" }}
+               style={{ background: "var(--color-baltic-sea-100)" }}
             >
               {/* Wallpaper */}
               <div
@@ -129,7 +129,7 @@ export function LeadPhone3D() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(130% 75% at 50% -12%, #146f66 0%, rgba(20,111,102,0) 62%), radial-gradient(110% 65% at 18% 112%, #0d3f42 0%, rgba(13,63,66,0) 66%)",
+                    "radial-gradient(130% 75% at 50% -12%, var(--color-keppel-500) 0%, transparent 62%), radial-gradient(110% 65% at 18% 112%, var(--color-keppel-700) 0%, transparent 66%)",
                 }}
               />
 
@@ -139,7 +139,7 @@ export function LeadPhone3D() {
                 className="pointer-events-none absolute inset-0 z-30"
                 style={{
                   background:
-                    "linear-gradient(118deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 26%, transparent 46%, transparent 72%, rgba(255,255,255,0.06) 100%)",
+                    "linear-gradient(118deg, color-mix(in oklch, var(--color-keppel-50) 16%, transparent) 0%, color-mix(in oklch, var(--color-keppel-50) 4%, transparent) 26%, transparent 46%, transparent 72%, color-mix(in oklch, var(--color-keppel-50) 7%, transparent) 100%)",
                 }}
               />
 
@@ -156,7 +156,7 @@ export function LeadPhone3D() {
               {/* Dynamic island */}
               <div
                 aria-hidden="true"
-                className="absolute left-1/2 top-2.5 z-40 flex h-[26px] w-[86px] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-2.5"
+                className="absolute left-1/2 top-2.5 z-40 flex h-[26px] w-[86px] -translate-x-1/2 items-center justify-end rounded-full bg-[var(--color-baltic-sea-50)] pr-2.5"
               >
                 <span className="h-[7px] w-[7px] rounded-full bg-[#0d1a1c] ring-1 ring-white/10" />
               </div>
