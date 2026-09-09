@@ -1,37 +1,37 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr"
 import { LiveDeliveryPanel } from "@/components/live-delivery-panel"
+import { LeadPhone3D } from "@/components/lead-phone-3d"
+import heroBackdrop from "@/assets/hero-3d-backdrop.jpg"
 
 export function HeroSection() {
   return (
     <section className="relative pb-16 overflow-hidden">
-      <div className="absolute inset-0 -top-20 -left-20 -right-20 overflow-hidden">
-        {/* Rotating aurora spotlight behind the headline */}
+      {/* Cinematic 3D backdrop */}
+      <div aria-hidden="true" className="absolute inset-0 -top-24 overflow-hidden">
+        <img
+          src={heroBackdrop}
+          alt=""
+          width={1920}
+          height={1280}
+          className="h-full w-full scale-110 object-cover opacity-60 blur-[2px]"
+        />
+        <div className="absolute inset-0 bg-[var(--color-baltic-sea-950)]/55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/60" />
+
+        {/* Rotating aurora spotlight */}
         <div
-          className="hero-animate absolute left-[30%] top-[38%] h-[900px] w-[900px] rounded-full blur-[120px] will-change-transform"
+          className="hero-animate absolute left-1/2 top-[40%] h-[820px] w-[820px] -translate-x-1/2 rounded-full blur-[130px] will-change-transform"
           style={{
             background:
-              "conic-gradient(from 0deg, color-mix(in oklch, var(--color-keppel-500) 22%, transparent), transparent 35%, color-mix(in oklch, var(--color-keppel-700) 18%, transparent) 60%, transparent 85%, color-mix(in oklch, var(--color-keppel-500) 22%, transparent))",
+              "conic-gradient(from 0deg, color-mix(in oklch, var(--color-keppel-500) 20%, transparent), transparent 35%, color-mix(in oklch, var(--color-keppel-700) 16%, transparent) 60%, transparent 85%, color-mix(in oklch, var(--color-keppel-500) 20%, transparent))",
             animation: "hero-spotlight 40s linear infinite",
           }}
         />
 
-        {/* Subtly breathing tech grid */}
-        <div
-          className="hero-animate absolute inset-0 grid grid-cols-10 sm:grid-cols-15 lg:grid-cols-20 gap-3 sm:gap-4 lg:gap-5 p-4 opacity-30 will-change-[opacity]"
-          style={{ animation: "ambient-pulse 9s ease-in-out infinite" }}
-        >
-          {[...Array(240)].map((_, i) => (
-            <div
-              key={i}
-              className="aspect-square rounded-sm border border-[var(--color-baltic-sea-800)] bg-transparent"
-              style={{ opacity: 0.4 }}
-            />
-          ))}
-        </div>
-
         {/* Sweeping light beam */}
-        <div className="absolute inset-x-0 top-[26%] h-px overflow-hidden opacity-70">
+        <div className="absolute inset-x-0 top-[30%] h-px overflow-hidden opacity-60">
           <div
             className="hero-animate absolute inset-y-0 w-2/3 will-change-transform"
             style={{
@@ -41,46 +41,50 @@ export function HeroSection() {
             }}
           />
         </div>
-
-        {/* Soft fades that let the animated site background show through instead of a solid fill */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/40 via-transparent to-background/40" />
       </div>
 
-      <div className="relative mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12 lg:gap-20">
-          {/* Left column - text content */}
-          <div className="relative lg:max-w-xl flex flex-col justify-center pt-40 lg:pt-44">
-            {/* Soft scrim to keep text legible over the animated background */}
+      <div className="relative mx-auto max-w-[1500px] px-2.5 sm:px-6 lg:px-10 pt-36 lg:pt-40">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-8">
+          {/* Left — 3D phone with live notifications */}
+          <div className="order-2 flex justify-center lg:order-1">
+            <LeadPhone3D />
+          </div>
+
+          {/* Center — headline */}
+          <div className="relative order-1 flex flex-col items-center text-center lg:order-2">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-8 -inset-y-6 -z-10 blur-2xl"
+              className="pointer-events-none absolute -inset-x-10 -inset-y-8 -z-10 blur-2xl"
               style={{
                 background:
-                  "radial-gradient(60% 55% at 35% 50%, color-mix(in oklch, var(--background) 85%, transparent) 0%, color-mix(in oklch, var(--background) 55%, transparent) 45%, transparent 75%)",
+                  "radial-gradient(60% 55% at 50% 50%, color-mix(in oklch, var(--background) 85%, transparent) 0%, color-mix(in oklch, var(--background) 50%, transparent) 50%, transparent 78%)",
               }}
             />
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--color-baltic-sea-50)] leading-[1.1] text-balance">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-keppel-400)]/30 bg-[var(--color-baltic-sea-900)]/60 px-3.5 py-1.5 font-mono text-[11px] tracking-widest text-[var(--color-keppel-300)] backdrop-blur-sm">
+              PERFORMANCE-DRIVEN ACQUISITION
+            </span>
+
+            <h1 className="text-5xl font-bold leading-[1.05] tracking-tight text-balance text-[var(--color-baltic-sea-50)] sm:text-6xl lg:text-7xl">
               High Intent.
               <br />
               <span className="text-[var(--color-keppel-400)]">High Impact.</span>
             </h1>
 
-            <p className="mt-6 text-lg text-[var(--color-baltic-sea-200)] max-w-md leading-relaxed">
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-[var(--color-baltic-sea-200)]">
               We connect your business with consumers who are ready to act.
             </p>
 
-            <p className="mt-4 text-base text-[var(--color-baltic-sea-400)] max-w-md leading-relaxed text-pretty">
-              Reach qualified customers through performance-driven acquisition. We connect real consumer demand with
-              businesses ready to serve it—delivering opportunities built around intent, relevance, and measurable
+            <p className="mt-4 max-w-md text-base leading-relaxed text-pretty text-[var(--color-baltic-sea-400)]">
+              Reach qualified customers through performance-driven acquisition — real consumer demand
+              matched to businesses ready to serve it, built around intent, relevance, and measurable
               performance.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Button
                 size="lg"
-                className="bg-[var(--color-keppel-500)] hover:bg-[var(--color-keppel-600)] text-[var(--color-keppel-950)] font-semibold px-6"
+                className="bg-[var(--color-keppel-500)] px-6 font-semibold text-[var(--color-keppel-950)] hover:bg-[var(--color-keppel-600)]"
               >
                 Get High Intent Traffic
                 <ArrowRight className="ml-2 h-4 w-4" weight="bold" />
@@ -88,15 +92,15 @@ export function HeroSection() {
               <Button
                 variant="ghost"
                 size="lg"
-                className="text-[var(--color-baltic-sea-300)] hover:text-[var(--color-baltic-sea-100)] hover:bg-[var(--color-baltic-sea-900)]"
+                className="text-[var(--color-baltic-sea-300)] hover:bg-[var(--color-baltic-sea-900)] hover:text-[var(--color-baltic-sea-100)]"
               >
                 See how it works
               </Button>
             </div>
           </div>
 
-          {/* Right column - live delivery feed */}
-          <div className="lg:flex-1 lg:max-w-2xl flex flex-col items-center justify-center pt-40 lg:pt-44">
+          {/* Right — live delivery feed */}
+          <div className="order-3 flex justify-center lg:order-3">
             <LiveDeliveryPanel />
           </div>
         </div>
