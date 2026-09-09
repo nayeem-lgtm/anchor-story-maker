@@ -1,4 +1,16 @@
 import { SmoothFlow } from "@/components/smooth-flow"
+import glassChart from "@/assets/glass-chart.png"
+import glassPhoneIcon from "@/assets/glass-phone-icon.png"
+import glassRocket from "@/assets/glass-rocket.png"
+import glassOrb from "@/assets/glass-orb.png"
+
+const GLASS_OBJECTS = [
+  { src: glassRocket, className: "top-[12%] left-[6%] h-24 w-24 sm:h-32 sm:w-32", duration: "26s", delay: "0s" },
+  { src: glassOrb, className: "top-[34%] right-[7%] h-20 w-20 sm:h-28 sm:w-28", duration: "30s", delay: "2s" },
+  { src: glassChart, className: "top-[58%] left-[9%] h-20 w-20 sm:h-28 sm:w-28", duration: "28s", delay: "4s" },
+  { src: glassPhoneIcon, className: "top-[76%] right-[10%] h-20 w-20 sm:h-24 sm:w-24", duration: "32s", delay: "1s" },
+  { src: glassOrb, className: "top-[92%] left-[42%] h-16 w-16 sm:h-24 sm:w-24", duration: "34s", delay: "3s" },
+]
 
 export function SiteBackground() {
   return (
@@ -43,6 +55,22 @@ export function SiteBackground() {
           animation: "drift-c 34s ease-in-out infinite",
         }}
       />
+
+      {/* Drifting glass objects across the whole page */}
+      <div className="absolute inset-0 h-[200%]">
+        {GLASS_OBJECTS.map((o, i) => (
+          <img
+            key={i}
+            src={o.src}
+            alt=""
+            width={816}
+            height={816}
+            loading="lazy"
+            className={`ambient-animate absolute opacity-[0.22] blur-[0.4px] drop-shadow-[0_18px_36px_rgba(0,0,0,0.25)] ${o.className}`}
+            style={{ animation: `glass-drift ${o.duration} ease-in-out ${o.delay} infinite` }}
+          />
+        ))}
+      </div>
 
       {/* Soft flowing light animation */}
       <SmoothFlow />
