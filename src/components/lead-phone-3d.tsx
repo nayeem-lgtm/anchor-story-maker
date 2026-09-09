@@ -129,7 +129,7 @@ export function LeadPhone3D() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(120% 70% at 50% -10%, color-mix(in oklch, var(--color-keppel-700) 55%, transparent) 0%, transparent 60%), radial-gradient(100% 60% at 20% 110%, color-mix(in oklch, var(--color-keppel-900) 70%, transparent) 0%, transparent 65%)",
+                    "radial-gradient(130% 75% at 50% -12%, #146f66 0%, rgba(20,111,102,0) 62%), radial-gradient(110% 65% at 18% 112%, #0d3f42 0%, rgba(13,63,66,0) 66%)",
                 }}
               />
 
