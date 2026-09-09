@@ -174,7 +174,7 @@ export function LeadPhone3D() {
                 <div className="mt-4 rounded-2xl border border-white/10 bg-white/10 p-2.5 backdrop-blur-md">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="hero-animate flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-keppel-500)] text-[var(--color-keppel-950)]"
+                      className="hero-animate flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-keppel-500)] text-white"
                       style={{ animation: "phone-pulse 1.6s ease-in-out infinite" }}
                       aria-hidden="true"
                     >
@@ -210,8 +210,8 @@ export function LeadPhone3D() {
                       <span
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
                           n.kind === "call"
-                            ? "bg-[var(--color-keppel-500)] text-[var(--color-keppel-950)]"
-                            : "bg-white/15 text-[var(--color-keppel-300)]"
+                            ? "bg-[var(--color-keppel-500)] text-white"
+                            : "bg-white/15 text-[var(--color-keppel-200)]"
                         }`}
                         aria-hidden="true"
                       >
