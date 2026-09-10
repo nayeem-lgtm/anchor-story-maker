@@ -1,4 +1,5 @@
 import { LinkedinLogo, FacebookLogo, InstagramLogo, XLogo } from "@phosphor-icons/react/dist/ssr"
+import { MotionToggle } from "@/components/motion-toggle"
 import offervaultBadge from "@/assets/offervault-badge.asset.json"
 import rayLogo from "@/assets/ray-logo-site.png"
 
@@ -151,7 +152,8 @@ export function Footer() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-keppel-500)] opacity-40" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-keppel-500)]" />
             </span>
-            <span className="text-xs text-[var(--color-baltic-sea-400)]">All systems operational</span>
+              <span className="text-xs text-[var(--color-baltic-sea-400)]">All systems operational</span>
+            </div>
           </div>
         </div>
       </div>
