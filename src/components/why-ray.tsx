@@ -74,7 +74,7 @@ function AnimatedItem({
 export function WhyRay() {
   return (
     <section id="why-ray" className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-      <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
         <AnimatedItem delay={0}>
           <div className="relative mb-16 max-w-2xl">
             <div

@@ -359,7 +359,7 @@ export function DemandEngine() {
 
   return (
     <section id="demand-engine" className="border-t border-[var(--color-baltic-sea-900)] py-24">
-      <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-keppel-400)]">

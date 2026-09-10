@@ -284,7 +284,7 @@ function ContactPage() {
       <main className="relative z-10">
         {/* Hero */}
         <section className="pt-44 pb-16">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
               <AnimatedItem delay={0}>
                 <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-keppel-400)]">
@@ -332,7 +332,7 @@ function ContactPage() {
 
         {/* Two clear paths */}
         <section className="border-t border-[var(--color-baltic-sea-900)] py-20">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <div className="grid gap-6 md:grid-cols-2">
               {PATHS.map((p, i) => (
                 <AnimatedItem key={p.kicker} delay={i * 120}>
@@ -369,7 +369,7 @@ function ContactPage() {
           id="contact-form"
           className="scroll-mt-28 border-t border-[var(--color-baltic-sea-900)] py-24"
         >
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-[380px_1fr] lg:gap-16">
               {/* Left column: details */}
               <AnimatedItem delay={0}>

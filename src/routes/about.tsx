@@ -125,7 +125,7 @@ function AboutPage() {
       <main className="relative z-10">
         {/* Hero */}
         <section className="pt-44 pb-24">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem delay={0}>
               <div className="mx-auto max-w-3xl text-center">
                 <span className="text-sm font-medium text-[var(--color-keppel-400)] uppercase tracking-wider">
@@ -146,7 +146,7 @@ function AboutPage() {
 
         {/* Who We Are */}
         <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
               <AnimatedItem delay={0}>
                 <div className="relative lg:sticky lg:top-32 self-start">
@@ -224,7 +224,7 @@ function AboutPage() {
 
         {/* What We Do */}
         <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
               {/* Left: content */}
               <AnimatedItem delay={0}>
@@ -298,7 +298,7 @@ function AboutPage() {
 
         {/* Mission & Vision */}
         <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <div className="grid gap-4 lg:grid-cols-2">
               <AnimatedItem delay={100} className="h-full">
                 <BentoCard className="flex h-full flex-col p-8 md:p-10">
@@ -340,7 +340,7 @@ function AboutPage() {
 
         {/* What Sets Us Apart */}
         <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem delay={0}>
               <div className="relative mb-16 max-w-2xl">
                 <div
@@ -385,7 +385,7 @@ function AboutPage() {
 
         {/* CTA */}
         <section className="py-12 border-t border-[var(--color-baltic-sea-100)]/60">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem delay={0}>
               <div className="relative mx-auto max-w-xl overflow-hidden rounded-full border border-[var(--color-baltic-sea-200)]/70 bg-white/90 px-8 py-6 text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,0.06)] backdrop-blur-sm md:py-7">
                 <div

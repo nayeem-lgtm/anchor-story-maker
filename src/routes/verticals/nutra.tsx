@@ -214,7 +214,7 @@ function NutraPage() {
       <main className="relative z-10">
         {/* Hero — landing page style: promise left, form right */}
         <section className="pt-36 pb-14">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
               <AnimatedItem delay={0}>
                 <div>
@@ -279,7 +279,7 @@ function NutraPage() {
 
         {/* We know nutra */}
         <section className="py-20 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[1100px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1100px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem>
               <div className="mb-10 text-center">
                 <span className="text-sm font-medium text-[var(--color-keppel-400)] uppercase tracking-wider">
@@ -310,7 +310,7 @@ function NutraPage() {
 
         {/* Featured categories */}
         <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem>
               <div className="mb-14 max-w-2xl">
                 <span className="text-sm font-medium text-[var(--color-keppel-400)] uppercase tracking-wider">
@@ -362,7 +362,7 @@ function NutraPage() {
 
         {/* Mid-page CTA band */}
         <section className="py-20 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[1100px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1100px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem>
               <div className="neo-glow relative overflow-hidden rounded-3xl border border-[var(--color-keppel-700)]/40 bg-[var(--color-keppel-950)]/30 p-8 text-center sm:p-10">
                 <div className="relative z-10">
@@ -401,7 +401,7 @@ function NutraPage() {
 
         {/* How delivery works */}
         <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem>
               <div className="mb-14 max-w-2xl">
                 <span className="text-sm font-medium text-[var(--color-keppel-400)] uppercase tracking-wider">
@@ -456,7 +456,7 @@ function NutraPage() {
 
         {/* Targeting options */}
         <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[900px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[900px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem>
               <div className="text-center">
                 <span className="text-sm font-medium text-[var(--color-keppel-400)] uppercase tracking-wider">
@@ -486,7 +486,7 @@ function NutraPage() {
 
         {/* Why it converts + testimonial */}
         <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
               <AnimatedItem>
                 <div>
@@ -528,7 +528,7 @@ function NutraPage() {
 
         {/* FAQ */}
         <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-          <div className="mx-auto max-w-[800px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[800px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem>
               <div className="mb-14 text-center">
                 <span className="text-sm font-medium text-[var(--color-keppel-400)] uppercase tracking-wider">FAQ</span>
@@ -569,7 +569,7 @@ function NutraPage() {
 
         {/* CTA + form */}
         <section id="nutra-cta" className="py-24 border-t border-[var(--color-baltic-sea-900)] scroll-mt-28">
-          <div className="mx-auto max-w-[900px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[900px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem>
               <div className="mb-8 text-center">
                 <h2 className="text-3xl font-bold text-[var(--color-baltic-sea-100)] md:text-4xl text-balance">
