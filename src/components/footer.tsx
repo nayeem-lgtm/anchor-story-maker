@@ -53,6 +53,7 @@ const FOOTER_LINKS: {
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms & Conditions", href: "/terms", nowrap: true },
       { label: "Cookie Policy", href: "/cookies" },
+      { label: "Brand Colors", href: "/brand" },
     ],
   },
 ]
