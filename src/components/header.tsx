@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
-import { Lightning, CaretDown, List, X } from "@phosphor-icons/react/dist/ssr"
+import { Lightning, CaretDown, List, X, PhoneCall } from "@phosphor-icons/react/dist/ssr"
 import rayLogo from "@/assets/ray-logo-site.png"
+import { CallButton } from "@/components/call-button"
 
 const VERTICALS = [
   { label: "Insurance", slug: "insurance" },
@@ -187,7 +188,12 @@ export function Header() {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <CallButton
+              className={`hidden md:flex transition-opacity duration-500 ${
+                scrolled ? "opacity-0 pointer-events-none" : "opacity-100"
+              }`}
+            />
             <Button
               className={`
                 hidden md:flex bg-[var(--color-keppel-400)] text-[var(--color-keppel-950)] hover:bg-[var(--color-keppel-300)]
@@ -307,6 +313,15 @@ export function Header() {
               <Lightning weight="fill" className="mr-1.5 h-4 w-4" />
               Get Started
             </Button>
+
+            <a
+              href="tel:+18888709196"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-keppel-400)]/40 bg-[var(--color-keppel-400)]/10 py-3 text-sm font-medium text-[var(--color-baltic-sea-100)]"
+            >
+              <PhoneCall weight="fill" className="h-4 w-4 text-[var(--color-keppel-500)]" />
+              (888) 870-9196
+            </a>
           </div>
         </div>
       </header>
