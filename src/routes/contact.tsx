@@ -105,15 +105,15 @@ const DETAILS = [
   {
     icon: Clock,
     label: "Business Hours",
-    lines: ["Monday–Friday, 9:00 AM–5:00 PM (PT)", "We typically respond within 1 business day."],
+    lines: ["Monday–Friday, 6:00 AM–3:00 PM (PST)", "We typically respond within 1 business day."],
   },
 ];
 
 const SOCIALS = [
-  { icon: LinkedinLogo, label: "LinkedIn", href: "https://linkedin.com/company/rayadvertising" },
-  { icon: FacebookLogo, label: "Facebook", href: "https://www.facebook.com/rayadvertisingllc" },
-  { icon: InstagramLogo, label: "Instagram", href: "https://www.instagram.com/ray_advertising/" },
-  { icon: XLogo, label: "X (Twitter)", href: "https://x.com/RayAdvertising" },
+  { icon: LinkedinLogo, label: "LinkedIn", href: "https://linkedin.com/company/rayadvertising", color: "#0A66C2" },
+  { icon: FacebookLogo, label: "Facebook", href: "https://www.facebook.com/rayadvertisingllc", color: "#1877F2" },
+  { icon: InstagramLogo, label: "Instagram", href: "https://www.instagram.com/ray_advertising/", color: "#E4405F" },
+  { icon: XLogo, label: "X (Twitter)", href: "https://x.com/RayAdvertising", color: "#1DA1F2" },
 ];
 
 const PATHS = [
@@ -425,7 +425,8 @@ function ContactPage() {
                         target="_blank"
                         rel="noreferrer noopener"
                         aria-label={s.label}
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-keppel-700)]/60 bg-[var(--color-keppel-950)]/40 text-[var(--color-keppel-400)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-keppel-500)] hover:text-[var(--color-keppel-700)] hover:shadow-md"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-baltic-sea-700)]/60 bg-[var(--color-baltic-sea-950)]/60 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-baltic-sea-500)] hover:shadow-md"
+                        style={{ color: s.color }}
                       >
                         <s.icon weight="fill" className="h-5 w-5" />
                       </a>
