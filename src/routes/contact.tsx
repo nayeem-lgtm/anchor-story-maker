@@ -168,7 +168,11 @@ function ContactForm() {
   return (
     <BentoCard className="p-6 md:p-10">
       {sent ? (
-        <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex min-h-[420px] flex-col items-center justify-center text-center"
+        >
           <CheckCircle weight="fill" className="h-14 w-14 text-[var(--color-keppel-400)]" />
           <h3 className="mt-6 text-2xl font-bold text-[var(--color-baltic-sea-100)]">
             Message sent
