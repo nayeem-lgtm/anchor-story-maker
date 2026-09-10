@@ -65,7 +65,7 @@ export function Header() {
         <div className="mx-auto flex h-24 max-w-[1400px] items-center justify-between px-2.5 sm:px-6 lg:px-12">
           {/* Logo */}
           <a href="/" className="flex items-center" aria-label="RAY Advertising home">
-            <img src={rayLogo} alt="RAY Advertising" className="h-16 w-auto max-w-[150px] object-contain sm:h-20 sm:max-w-[180px]" />
+            <img src={rayLogo} alt="RAY Advertising" className="h-11 w-auto max-w-[110px] object-contain sm:h-14 sm:max-w-[135px]" />
           </a>
 
           {/* Desktop navigation */}
