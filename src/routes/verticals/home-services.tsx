@@ -190,7 +190,7 @@ function HomeServicesPage() {
   return (
     <div className="relative min-h-screen">
       <Header />
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10">
         {/* Hero — landing page style: promise left, form right */}
         <section className="pt-36 pb-14">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
@@ -558,7 +558,7 @@ function HomeServicesPage() {
                   Tell us your trade and service area — your inquiry arrives pre-qualified, and a
                   dedicated account manager follows up within one business day.
                 </p>
-                <a href="tel:+18888709196" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-keppel-400)] hover:underline">
+                <a href="tel:+18888709196" className="mt-4 inline-flex min-h-6 items-center gap-2 py-0.5 text-sm font-medium text-[var(--color-keppel-400)] hover:underline">
                   <PhoneCall weight="fill" className="h-4 w-4" />
                   Prefer to talk? (888) 870-9196
                 </a>

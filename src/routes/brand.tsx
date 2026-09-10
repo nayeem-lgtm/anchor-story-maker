@@ -178,7 +178,7 @@ function BrandPage() {
   return (
     <div className="min-h-screen text-[var(--color-baltic-sea-100)]">
       <Header />
-      <main className="relative pt-32 pb-24 sm:pt-40">
+      <main id="main-content" className="relative pt-32 pb-24 sm:pt-40">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
           <AnimatedItem className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-keppel-200)] bg-[var(--color-keppel-50)] px-4 py-1.5 text-xs font-medium tracking-wide text-[var(--color-keppel-500)] uppercase">

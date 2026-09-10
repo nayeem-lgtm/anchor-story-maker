@@ -122,7 +122,7 @@ function AboutPage() {
   return (
     <div className="relative min-h-screen">
       <Header />
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10">
         {/* Hero */}
         <section className="pt-44 pb-24">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">

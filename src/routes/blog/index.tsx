@@ -59,7 +59,7 @@ function BlogIndex() {
     <>
       <Header />
 
-      <main className="relative pt-32 pb-24">
+      <main id="main-content" className="relative pt-32 pb-24">
         {/* Ambient glow */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden">
           <div className="absolute left-1/2 top-[-180px] h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[var(--color-keppel-300)]/12 blur-3xl" />
