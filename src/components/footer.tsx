@@ -1,5 +1,5 @@
 import { LinkedinLogo, FacebookLogo, InstagramLogo, XLogo } from "@phosphor-icons/react/dist/ssr"
-import { MotionToggle } from "@/components/motion-toggle"
+
 import offervaultBadge from "@/assets/offervault-badge.asset.json"
 import rayLogo from "@/assets/ray-logo-site.png"
 
@@ -146,7 +146,6 @@ export function Footer() {
             © 2025 RAY Advertising. All rights reserved.
           </span>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <MotionToggle />
             <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-keppel-500)] opacity-40" />
