@@ -112,7 +112,7 @@ function BlogArticle() {
         />
       </div>
 
-      <main className="relative pb-24">
+      <main id="main-content" className="relative pb-24">
         {/* Article hero */}
         <section className="relative overflow-hidden pt-28 pb-10">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[460px]">

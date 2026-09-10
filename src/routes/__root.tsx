@@ -128,6 +128,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       {/* Site-wide smooth animated background (fixed, sits behind all pages). */}
       <SiteBackground />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

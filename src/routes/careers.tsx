@@ -118,7 +118,7 @@ function CareersPage() {
   return (
     <div className="relative min-h-screen">
       <Header />
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10">
         <section className="overflow-hidden pb-24 pt-40 lg:pt-44">
           <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:px-12">
             <div className="animate-fade-in">

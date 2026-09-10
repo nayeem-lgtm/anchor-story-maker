@@ -36,7 +36,7 @@ function Home() {
   return (
     <div className="relative min-h-screen">
       <Header />
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10">
         <HeroSection />
         <LiveDeliverySection />
         <Reveal>

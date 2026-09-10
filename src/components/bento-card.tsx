@@ -1,14 +1,15 @@
 import type React from "react"
 import { cn } from "@/lib/utils"
 
-interface BentoCardProps {
+interface BentoCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
   className?: string
 }
 
-export function BentoCard({ children, className }: BentoCardProps) {
+export function BentoCard({ children, className, ...rest }: BentoCardProps) {
   return (
     <div
+      {...rest}
       className={cn(
         "neo-glow group relative overflow-hidden rounded-2xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-950)] p-6",
         "transition-all duration-300",
