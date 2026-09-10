@@ -59,7 +59,7 @@ export function LegalShell({
     <div className="min-h-screen text-[var(--color-baltic-sea-100)]">
       <Header />
       <main className="relative pt-40 pb-24">
-        <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
           {/* Hero */}
           <AnimatedItem className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-keppel-700)]/50 bg-[var(--color-keppel-950)]/40 px-4 py-1.5 text-xs font-medium tracking-wide text-[var(--color-keppel-400)] uppercase">

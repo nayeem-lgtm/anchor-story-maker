@@ -62,7 +62,7 @@ export function Footer() {
     <footer className="relative z-10 overflow-hidden border-t border-[var(--color-baltic-sea-700)] bg-[var(--color-baltic-sea-950)]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-keppel-400)] to-transparent opacity-60" />
 
-      <div className="relative mx-auto max-w-[1200px] px-6 pb-28 lg:px-10">
+      <div className="relative mx-auto max-w-[1200px] px-5 pb-28 sm:px-6 lg:px-10">
         {/* Main grid — clean, no boxes */}
         <div className="grid gap-12 border-t border-[var(--color-baltic-sea-700)] pt-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
@@ -97,14 +97,14 @@ export function Footer() {
                 <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-baltic-sea-400)]">
                   {column.title}
                 </h4>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-1">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <a
                         href={link.href}
                         target={link.external ? "_blank" : undefined}
                         rel={link.external ? "noreferrer noopener" : undefined}
-                        className={`text-sm text-[var(--color-baltic-sea-300)] transition-colors hover:text-[var(--color-keppel-600)] ${link.nowrap ? "whitespace-nowrap" : ""}`}
+                        className={`inline-flex min-h-[36px] items-center text-sm text-[var(--color-baltic-sea-300)] transition-colors hover:text-[var(--color-keppel-600)] ${link.nowrap ? "whitespace-nowrap" : ""}`}
                       >
                         {link.label}
                       </a>

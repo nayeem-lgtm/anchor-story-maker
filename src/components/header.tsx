@@ -23,6 +23,7 @@ const RESOURCES = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
+  const [pinned, setPinned] = useState(false)
   const [verticalsOpen, setVerticalsOpen] = useState(false)
   const [resourcesOpen, setResourcesOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -33,6 +34,7 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > window.innerHeight * 0.5)
+      setPinned(window.scrollY > 16)
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -61,8 +63,14 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50">
-        <div className="mx-auto flex h-24 max-w-[1400px] items-center justify-between px-2.5 sm:px-6 lg:px-12">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+          pinned
+            ? "border-b border-[var(--color-baltic-sea-200)]/70 bg-[color-mix(in_oklch,var(--background)_85%,transparent)] backdrop-blur-xl"
+            : "border-b border-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 sm:h-24 sm:px-6 lg:px-12">
           {/* Logo */}
           <a href="/" className="flex items-center" aria-label="RAY Advertising home">
             <img src={rayLogo} alt="RAY Advertising" className="h-11 w-auto max-w-[110px] object-contain sm:h-14 sm:max-w-[135px]" />
@@ -210,11 +218,11 @@ export function Header() {
         {/* Mobile menu panel */}
         <div
           className={`
-            md:hidden overflow-hidden transition-all duration-300 ease-out
-            ${mobileOpen ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0 pointer-events-none"}
+            md:hidden overflow-y-auto overscroll-contain transition-all duration-300 ease-out
+            ${mobileOpen ? "max-h-[calc(100dvh-5rem)] opacity-100" : "max-h-0 opacity-0 pointer-events-none overflow-hidden"}
           `}
         >
-          <div className="mx-2.5 sm:mx-6 mb-4 rounded-2xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-900)]/95 backdrop-blur-xl p-2 shadow-2xl shadow-black/40">
+          <div className="mx-4 sm:mx-6 mb-4 rounded-2xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-900)]/95 backdrop-blur-xl p-2 shadow-2xl shadow-black/40">
             <a
               href="/about"
               onClick={() => setMobileOpen(false)}

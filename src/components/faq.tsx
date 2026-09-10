@@ -104,7 +104,7 @@ export function FAQ() {
 
   return (
     <section ref={ref} className="py-24 border-t border-[var(--color-baltic-sea-900)] overflow-hidden">
-      <div className="mx-auto max-w-[800px] px-2.5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[800px] px-5 sm:px-6 lg:px-12">
         <div
           className={`text-center max-w-2xl mx-auto mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0 blur-0" : "opacity-0 translate-y-12 blur-sm"}`}
         >

@@ -166,7 +166,7 @@ export function TerminalDemo() {
 
   return (
     <section className="py-24 border-t border-[var(--color-baltic-sea-900)]">
-      <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-20">
           {/* Code block - left */}
           <div className="flex-1">

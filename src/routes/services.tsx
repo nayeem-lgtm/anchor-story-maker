@@ -211,7 +211,7 @@ function ServiceSection({ service, flip }: { service: Service; flip?: boolean })
       id={service.id}
       className="scroll-mt-28 border-t border-[var(--color-baltic-sea-900)] py-24"
     >
-      <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
         {/* Header + graphic */}
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <AnimatedItem delay={0} className={flip ? "lg:order-2" : ""}>
@@ -288,7 +288,7 @@ function ServicesPage() {
       <main className="relative z-10">
         {/* Hero */}
         <section className="pt-44 pb-16">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem delay={0}>
               <div className="mx-auto max-w-3xl text-center">
                 <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-keppel-400)]">
@@ -333,7 +333,7 @@ function ServicesPage() {
         ))}
 
         <section className="border-t border-[var(--color-baltic-sea-900)] py-24">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <AnimatedItem delay={0}>
               <BentoCard className="neo-glow relative overflow-hidden p-8 md:p-14">
                 <div

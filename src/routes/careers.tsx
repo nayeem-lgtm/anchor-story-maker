@@ -120,7 +120,7 @@ function CareersPage() {
       <Header />
       <main className="relative z-10">
         <section className="overflow-hidden pb-24 pt-40 lg:pt-44">
-          <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-2.5 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:px-12">
+          <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:px-12">
             <div className="animate-fade-in">
               <div className="inline-flex items-center gap-2 border-l-2 border-[var(--color-keppel-400)] pl-3 text-sm font-medium uppercase tracking-wider text-[var(--color-keppel-400)]">
                 Careers at RAY Advertising
@@ -144,7 +144,7 @@ function CareersPage() {
         </section>
 
         <section className="border-y border-[var(--color-baltic-sea-900)] py-20">
-          <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
             <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
               <div>
                 <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-keppel-400)]">How we work</span>
@@ -165,7 +165,7 @@ function CareersPage() {
         </section>
 
         <section id="open-positions" className="scroll-mt-24 py-24">
-          <div className="mx-auto max-w-[1100px] px-2.5 sm:px-6">
+          <div className="mx-auto max-w-[1100px] px-5 sm:px-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-keppel-400)]">Open positions</span>
@@ -212,7 +212,7 @@ function CareersPage() {
         </section>
 
         <section ref={applicationRef} className="scroll-mt-24 border-t border-[var(--color-baltic-sea-900)] py-24">
-          <div className="mx-auto grid max-w-[1100px] gap-10 px-2.5 sm:px-6 lg:grid-cols-[0.72fr_1.28fr]">
+          <div className="mx-auto grid max-w-[1100px] gap-10 px-5 sm:px-6 lg:grid-cols-[0.72fr_1.28fr]">
             <div>
               <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-keppel-400)]">Apply now</span>
               <h2 className="mt-3 text-3xl font-bold text-[var(--color-baltic-sea-50)]">Bring your ambition.</h2>

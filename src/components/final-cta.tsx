@@ -24,7 +24,7 @@ export function FinalCTA() {
 
   return (
     <section ref={ref} className="py-24 overflow-hidden">
-      <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
         <div
           className={`neo-glow relative rounded-3xl border border-[var(--color-keppel-700)]/40 bg-[var(--card)] p-8 lg:p-16 text-center overflow-hidden transition-all duration-1000 ease-out ${
             isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"

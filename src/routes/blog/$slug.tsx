@@ -161,7 +161,7 @@ function BlogArticle() {
           />
 
           <div
-            className="prose prose-lg mt-12 max-w-none
+            className="prose prose-base sm:prose-lg mt-10 max-w-none prose-table:block prose-table:overflow-x-auto prose-pre:overflow-x-auto sm:mt-12
               prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-[var(--color-baltic-sea-50)]
               prose-h2:mt-14 prose-h2:mb-4 prose-h2:text-[1.6rem] prose-h2:leading-snug
               prose-h3:mt-10 prose-h3:mb-3 prose-h3:text-xl

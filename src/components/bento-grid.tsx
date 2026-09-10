@@ -65,7 +65,7 @@ export function BentoGrid() {
   return (
     <section id="product" className="py-24">
       {/* Section header */}
-      <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
         <AnimatedCard delay={0} direction="up">
           <div className="mb-16 max-w-2xl">
             <span className="text-sm font-medium text-[var(--color-keppel-400)] uppercase tracking-wider">
