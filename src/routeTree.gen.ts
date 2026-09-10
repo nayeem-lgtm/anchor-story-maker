@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
@@ -19,6 +18,8 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as VerticalsFinanceRouteImport } from './routes/verticals/finance'
 import { Route as VerticalsHomeServicesRouteImport } from './routes/verticals/home-services'
 import { Route as VerticalsInsuranceRouteImport } from './routes/verticals/insurance'
@@ -33,11 +34,6 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersRoute = CareersRouteImport.update({
@@ -75,6 +71,16 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerticalsFinanceRoute = VerticalsFinanceRouteImport.update({
   id: '/verticals/finance',
   path: '/verticals/finance',
@@ -104,7 +110,6 @@ const VerticalsSweepstakesRoute = VerticalsSweepstakesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
@@ -112,16 +117,17 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/verticals/finance': typeof VerticalsFinanceRoute
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
   '/verticals/nutra': typeof VerticalsNutraRoute
   '/verticals/sweepstakes': typeof VerticalsSweepstakesRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
@@ -129,17 +135,18 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/verticals/finance': typeof VerticalsFinanceRoute
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
   '/verticals/nutra': typeof VerticalsNutraRoute
   '/verticals/sweepstakes': typeof VerticalsSweepstakesRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
@@ -147,18 +154,19 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/verticals/finance': typeof VerticalsFinanceRoute
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
   '/verticals/nutra': typeof VerticalsNutraRoute
   '/verticals/sweepstakes': typeof VerticalsSweepstakesRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
-    | '/blog'
     | '/careers'
     | '/contact'
     | '/cookies'
@@ -166,16 +174,17 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/api/chat'
+    | '/blog/$slug'
     | '/verticals/finance'
     | '/verticals/home-services'
     | '/verticals/insurance'
     | '/verticals/nutra'
     | '/verticals/sweepstakes'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/blog'
     | '/careers'
     | '/contact'
     | '/cookies'
@@ -183,16 +192,17 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/api/chat'
+    | '/blog/$slug'
     | '/verticals/finance'
     | '/verticals/home-services'
     | '/verticals/insurance'
     | '/verticals/nutra'
     | '/verticals/sweepstakes'
+    | '/blog'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/blog'
     | '/careers'
     | '/contact'
     | '/cookies'
@@ -200,17 +210,18 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/api/chat'
+    | '/blog/$slug'
     | '/verticals/finance'
     | '/verticals/home-services'
     | '/verticals/insurance'
     | '/verticals/nutra'
     | '/verticals/sweepstakes'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  BlogRoute: typeof BlogRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
@@ -218,11 +229,13 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
   ApiChatRoute: typeof ApiChatRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   VerticalsFinanceRoute: typeof VerticalsFinanceRoute
   VerticalsHomeServicesRoute: typeof VerticalsHomeServicesRoute
   VerticalsInsuranceRoute: typeof VerticalsInsuranceRoute
   VerticalsNutraRoute: typeof VerticalsNutraRoute
   VerticalsSweepstakesRoute: typeof VerticalsSweepstakesRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -239,13 +252,6 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers': {
@@ -297,6 +303,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verticals/finance': {
       id: '/verticals/finance'
       path: '/verticals/finance'
@@ -338,7 +358,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  BlogRoute: BlogRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
@@ -346,11 +365,13 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
   ApiChatRoute: ApiChatRoute,
+  BlogSlugRoute: BlogSlugRoute,
   VerticalsFinanceRoute: VerticalsFinanceRoute,
   VerticalsHomeServicesRoute: VerticalsHomeServicesRoute,
   VerticalsInsuranceRoute: VerticalsInsuranceRoute,
   VerticalsNutraRoute: VerticalsNutraRoute,
   VerticalsSweepstakesRoute: VerticalsSweepstakesRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
