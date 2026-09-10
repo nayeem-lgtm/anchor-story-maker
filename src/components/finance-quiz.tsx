@@ -283,7 +283,7 @@ export function FinanceQuiz({
             </p>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
+              <div className="sm:col-span-2">
                 <label htmlFor={id("name")} className={LABEL}>Name</label>
                 <input id={id("name")} required placeholder="Sarah Cole" className={FIELD} />
               </div>
@@ -294,10 +294,6 @@ export function FinanceQuiz({
               <div>
                 <label htmlFor={id("phone")} className={LABEL}>Phone</label>
                 <input id={id("phone")} type="tel" placeholder="(555) 123-4567" className={FIELD} />
-              </div>
-              <div>
-                <label htmlFor={id("states")} className={LABEL}>Target states</label>
-                <input id={id("states")} placeholder="e.g. TX, FL, CA or nationwide" className={FIELD} />
               </div>
             </div>
 
