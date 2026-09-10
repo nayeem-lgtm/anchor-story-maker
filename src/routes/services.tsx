@@ -207,7 +207,7 @@ function ServiceSection({ service, flip }: { service: Service; flip?: boolean })
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <AnimatedItem delay={0} className={flip ? "lg:order-2" : ""}>
             <div className="flex items-baseline gap-4">
-              <span className="text-5xl font-bold tabular-nums leading-none text-[var(--color-baltic-sea-800)]">
+              <span className="text-5xl font-bold tabular-nums leading-none text-[var(--color-baltic-sea-200)]">
                 {service.index}
               </span>
               <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-keppel-400)]">
@@ -248,7 +248,7 @@ function ServiceSection({ service, flip }: { service: Service; flip?: boolean })
                     i > 0 ? "border-t border-[var(--color-baltic-sea-900)]" : ""
                   }`}
                 >
-                  <span className="text-3xl font-bold tabular-nums leading-none text-[var(--color-baltic-sea-800)] transition-colors duration-500 group-hover:text-[var(--color-keppel-800)]">
+                  <span className="text-3xl font-bold tabular-nums leading-none text-[var(--color-baltic-sea-300)] transition-colors duration-500 group-hover:text-[var(--color-keppel-500)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
