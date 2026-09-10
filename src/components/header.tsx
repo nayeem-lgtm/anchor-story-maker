@@ -218,11 +218,11 @@ export function Header() {
         {/* Mobile menu panel */}
         <div
           className={`
-            md:hidden overflow-hidden transition-all duration-300 ease-out
-            ${mobileOpen ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0 pointer-events-none"}
+            md:hidden overflow-y-auto overscroll-contain transition-all duration-300 ease-out
+            ${mobileOpen ? "max-h-[calc(100dvh-5rem)] opacity-100" : "max-h-0 opacity-0 pointer-events-none overflow-hidden"}
           `}
         >
-          <div className="mx-2.5 sm:mx-6 mb-4 rounded-2xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-900)]/95 backdrop-blur-xl p-2 shadow-2xl shadow-black/40">
+          <div className="mx-4 sm:mx-6 mb-4 rounded-2xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-900)]/95 backdrop-blur-xl p-2 shadow-2xl shadow-black/40">
             <a
               href="/about"
               onClick={() => setMobileOpen(false)}
