@@ -4,9 +4,9 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { AnimatedItem } from "@/components/legal-layout";
 
-const title = "Brand Color Guidelines | RAY Advertising";
+const title = "Brand Guidelines | RAY Advertising";
 const description =
-  "The official RAY Advertising color palette: Keppel teal, Baltic Sea neutrals, surface tones, and status colors — with hex values, usage rules, and contrast guidance.";
+  "The official RAY Advertising brand guidelines: Keppel teal and Baltic Sea colour palette, Geist typography system, tokens, usage rules, and contrast guidance.";
 
 export const Route = createFileRoute("/brand")({
   head: () => ({
@@ -165,6 +165,15 @@ const rules = [
   },
 ];
 
+const typeScale = [
+  { style: "Display", size: "text-4xl / sm:text-5xl", weight: "600", use: "Page headlines" },
+  { style: "H2", size: "text-2xl / sm:text-3xl", weight: "600", use: "Section headings" },
+  { style: "H3", size: "text-xl", weight: "600", use: "Card titles" },
+  { style: "Body", size: "text-[15px] / sm:text-base", weight: "400", use: "Paragraphs and descriptions" },
+  { style: "Caption", size: "text-xs", weight: "500", use: "Badges, labels, metadata" },
+  { style: "Mono", size: "text-[11px] / text-xs", weight: "500", use: "Tokens, values, ratios" },
+];
+
 function BrandPage() {
   return (
     <div className="min-h-screen text-[var(--color-baltic-sea-100)]">
@@ -176,12 +185,12 @@ function BrandPage() {
               Brand Guidelines
             </span>
             <h1 className="mt-6 text-4xl font-semibold tracking-tight text-[var(--color-baltic-sea-50)] sm:text-5xl">
-              Colour palette &amp; usage
+              Colour palette &amp; typography
             </h1>
             <p className="mt-6 text-base leading-relaxed text-[var(--color-baltic-sea-300)] sm:text-lg">
-              The complete RAY Advertising colour system: a single teal accent, a violet-leaning
-              neutral scale, layered surfaces, and two functional status colours. Every value below
-              is the exact colour used in production, with the token name to reference it by.
+              The complete RAY Advertising brand system: a single teal accent, a violet-leaning
+              neutral scale, layered surfaces, two functional status colours, and the Geist
+              typefaces used across every page.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               {["#007766", "#2CA18D", "#21212A", "#F8FBFD", "#121019"].map((c) => (
@@ -281,6 +290,118 @@ function BrandPage() {
                     06
                   </span>
                   <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-baltic-sea-50)] sm:text-3xl">
+                    Typography
+                  </h2>
+                </div>
+                <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-[var(--color-baltic-sea-300)]">
+                  RAY uses two typefaces from the Geist family: Geist Sans for every interface and
+                  marketing word, and Geist Mono for code, data, and compact labels. Both are variable
+                  fonts, so a single file controls weight and width.
+                </p>
+
+                <div className="mt-8 grid gap-5 lg:grid-cols-2">
+                  <div className="rounded-2xl border border-[var(--color-baltic-sea-700)] bg-[var(--card)] p-6 sm:p-8">
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <p className="text-sm font-semibold text-[var(--color-baltic-sea-50)]">Geist Sans</p>
+                        <p className="text-xs text-[var(--color-baltic-sea-400)]">Primary typeface · Headings &amp; body</p>
+                      </div>
+                      <span className="shrink-0 rounded-md border border-[var(--color-baltic-sea-700)] px-2 py-1 font-mono text-[11px] text-[var(--color-baltic-sea-400)]">
+                        font-sans
+                      </span>
+                    </div>
+                    <div className="mt-8 space-y-5">
+                      <p className="text-4xl font-semibold tracking-tight text-[var(--color-baltic-sea-50)]">Display</p>
+                      <p className="text-2xl font-semibold tracking-tight text-[var(--color-baltic-sea-50)]">Headline</p>
+                      <p className="text-base leading-relaxed text-[var(--color-baltic-sea-300)]">
+                        Body copy is set in a regular weight with a relaxed line height so long
+                        marketing pages stay readable on every screen size.
+                      </p>
+                    </div>
+                    <div className="mt-8 grid grid-cols-4 gap-2 text-center">
+                      {[
+                        { label: "400", cls: "font-normal" },
+                        { label: "500", cls: "font-medium" },
+                        { label: "600", cls: "font-semibold" },
+                        { label: "700", cls: "font-bold" },
+                      ].map((w) => (
+                        <div
+                          key={w.label}
+                          className="rounded-lg bg-[var(--color-baltic-sea-950)] py-3"
+                        >
+                          <p className={`text-lg text-[var(--color-baltic-sea-50)] ${w.cls}`}>{w.label}</p>
+                          <p className="mt-1 text-[10px] uppercase tracking-wider text-[var(--color-baltic-sea-400)]">wght</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-[var(--color-baltic-sea-700)] bg-[var(--card)] p-6 sm:p-8">
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <p className="text-sm font-semibold text-[var(--color-baltic-sea-50)]">Geist Mono</p>
+                        <p className="text-xs text-[var(--color-baltic-sea-400)]">Monospaced · Code &amp; data</p>
+                      </div>
+                      <span className="shrink-0 rounded-md border border-[var(--color-baltic-sea-700)] px-2 py-1 font-mono text-[11px] text-[var(--color-baltic-sea-400)]">
+                        font-mono
+                      </span>
+                    </div>
+                    <div className="mt-8 space-y-5 font-mono">
+                      <p className="text-sm text-[var(--color-keppel-500)]">data-lead-count: 42,918</p>
+                      <p className="text-sm text-[var(--color-baltic-sea-300)]">section-index: 06</p>
+                      <p className="text-xs leading-relaxed text-[var(--color-baltic-sea-400)]">
+                        Mono is used for tokens, hex values, contrast ratios, and small numbered
+                        labels. It never replaces Geist Sans for body text.
+                      </p>
+                    </div>
+                    <div className="mt-8 flex flex-wrap gap-2">
+                      {["Labels", "Code", "Metrics", "Tables"].map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-[var(--color-keppel-200)] bg-[var(--color-keppel-50)] px-3 py-1 text-xs font-medium text-[var(--color-keppel-500)]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-8 overflow-x-auto rounded-2xl border border-[var(--color-baltic-sea-700)] bg-[var(--card)]">
+                  <table className="w-full min-w-[560px] text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[var(--color-baltic-sea-700)] text-xs tracking-wide text-[var(--color-baltic-sea-400)] uppercase">
+                        <th className="px-5 py-4 font-medium">Style</th>
+                        <th className="px-5 py-4 font-medium">Size</th>
+                        <th className="px-5 py-4 font-medium">Weight</th>
+                        <th className="px-5 py-4 font-medium">Use</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {typeScale.map((t) => (
+                        <tr
+                          key={t.style}
+                          className="border-b border-[var(--color-baltic-sea-800)] last:border-0"
+                        >
+                          <td className="px-5 py-4 font-semibold text-[var(--color-baltic-sea-50)]">{t.style}</td>
+                          <td className="px-5 py-4 font-mono text-[var(--color-baltic-sea-400)]">{t.size}</td>
+                          <td className="px-5 py-4 text-[var(--color-baltic-sea-300)]">{t.weight}</td>
+                          <td className="px-5 py-4 text-[var(--color-baltic-sea-300)]">{t.use}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </AnimatedItem>
+
+            <AnimatedItem>
+              <section>
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-sm font-semibold text-[var(--color-keppel-400)]">
+                    07
+                  </span>
+                  <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-baltic-sea-50)] sm:text-3xl">
                     Rules of use
                   </h2>
                 </div>
@@ -306,7 +427,7 @@ function BrandPage() {
               <section>
                 <div className="flex items-baseline gap-4">
                   <span className="font-mono text-sm font-semibold text-[var(--color-keppel-400)]">
-                    07
+                    08
                   </span>
                   <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-baltic-sea-50)] sm:text-3xl">
                     Contrast &amp; accessibility
@@ -348,7 +469,7 @@ function BrandPage() {
               <section className="rounded-3xl border border-[var(--color-keppel-200)] bg-[var(--color-keppel-50)] p-6 sm:p-10">
                 <div className="flex items-baseline gap-4">
                   <span className="font-mono text-sm font-semibold text-[var(--color-keppel-500)]">
-                    08
+                    09
                   </span>
                   <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-baltic-sea-50)] sm:text-3xl">
                     Quick reference
