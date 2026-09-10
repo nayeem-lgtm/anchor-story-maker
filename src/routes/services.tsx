@@ -189,9 +189,18 @@ const TRAFFIC: Service = {
 const SERVICES = [PAY_PER_CALL, LEAD_GENERATION, TRAFFIC];
 
 const COMBINED_BENEFITS = [
-  ...PAY_PER_CALL.benefits,
-  ...LEAD_GENERATION.benefits,
-  ...TRAFFIC.benefits,
+  "Real-time, customer-initiated calls",
+  "Warm live transfers, pre-screened to your filters",
+  "Pay only for calls that meet your agreed duration and quality",
+  "Real-time, exclusive-or-shared leads",
+  "Delivery your way — to your site, via ping/post, or direct post",
+  "Seamless integration with your CRM or landing pages",
+  "Clicks, sales, and booked appointments from one partner",
+  "Search, social, native, and display coverage",
+  "Pay-per-click or per-outcome pricing",
+  "Appointments booked directly to your calendar",
+  "Targeting by state, vertical, demographic, interest, and 20+ lead attributes",
+  "TCPA-compliant, TrustedForm & Jornaya verified, brand-safe and fraud-screened",
 ];
 
 /* -------------------------------- section ---------------------------------- */
