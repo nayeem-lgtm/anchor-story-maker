@@ -23,6 +23,7 @@ const RESOURCES = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
+  const [pinned, setPinned] = useState(false)
   const [verticalsOpen, setVerticalsOpen] = useState(false)
   const [resourcesOpen, setResourcesOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
