@@ -194,17 +194,6 @@ export function Header() {
                 scrolled ? "opacity-0 pointer-events-none" : "opacity-100"
               }`}
             />
-            <Button
-              className={`
-                hidden md:flex bg-[var(--color-keppel-400)] text-[var(--color-keppel-950)] hover:bg-[var(--color-keppel-300)]
-                rounded-full px-5 py-2.5 h-auto text-sm
-                transition-all duration-500
-                ${scrolled ? "opacity-0 pointer-events-none" : "opacity-100"}
-              `}
-            >
-              <Lightning weight="fill" className="mr-1.5 h-4 w-4" />
-              Get Started
-            </Button>
 
             {/* Mobile menu toggle */}
             <button
