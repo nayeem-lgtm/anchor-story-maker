@@ -96,9 +96,11 @@ function BlogArticle() {
             All articles
           </Link>
 
-          <span className="mt-8 inline-flex rounded-full border border-[var(--color-keppel-300)]/40 bg-[var(--color-keppel-950)] px-3 py-1 text-xs font-medium text-[var(--color-keppel-600)]">
-            {post.category}
-          </span>
+          <div className="mt-8">
+            <span className="inline-flex rounded-full border border-[var(--color-keppel-300)]/40 bg-[var(--color-keppel-950)] px-3 py-1 text-xs font-medium text-[var(--color-keppel-600)]">
+              {post.category}
+            </span>
+          </div>
 
           <h1 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-[var(--color-baltic-sea-50)] sm:text-4xl lg:text-[2.75rem]">
             {post.title}
