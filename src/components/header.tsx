@@ -41,6 +41,18 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  // Escape closes any open menu (keyboard users need a way out).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return
+      setMobileOpen(false)
+      setVerticalsOpen(false)
+      setResourcesOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [])
+
   const openVerticals = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
     setVerticalsOpen(true)
