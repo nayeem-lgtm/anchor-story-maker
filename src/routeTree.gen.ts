@@ -25,6 +25,7 @@ import { Route as VerticalsFinanceRouteImport } from './routes/verticals/finance
 import { Route as VerticalsHomeServicesRouteImport } from './routes/verticals/home-services'
 import { Route as VerticalsInsuranceRouteImport } from './routes/verticals/insurance'
 import { Route as VerticalsNutraRouteImport } from './routes/verticals/nutra'
+import { Route as VerticalsOtherRouteImport } from './routes/verticals/other'
 import { Route as VerticalsSweepstakesRouteImport } from './routes/verticals/sweepstakes'
 
 const IndexRoute = IndexRouteImport.update({
@@ -107,6 +108,11 @@ const VerticalsNutraRoute = VerticalsNutraRouteImport.update({
   path: '/verticals/nutra',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerticalsOtherRoute = VerticalsOtherRouteImport.update({
+  id: '/verticals/other',
+  path: '/verticals/other',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerticalsSweepstakesRoute = VerticalsSweepstakesRouteImport.update({
   id: '/verticals/sweepstakes',
   path: '/verticals/sweepstakes',
@@ -129,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
   '/verticals/nutra': typeof VerticalsNutraRoute
+  '/verticals/other': typeof VerticalsOtherRoute
   '/verticals/sweepstakes': typeof VerticalsSweepstakesRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -148,6 +155,7 @@ export interface FileRoutesByTo {
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
   '/verticals/nutra': typeof VerticalsNutraRoute
+  '/verticals/other': typeof VerticalsOtherRoute
   '/verticals/sweepstakes': typeof VerticalsSweepstakesRoute
   '/blog': typeof BlogIndexRoute
 }
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
   '/verticals/nutra': typeof VerticalsNutraRoute
+  '/verticals/other': typeof VerticalsOtherRoute
   '/verticals/sweepstakes': typeof VerticalsSweepstakesRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/verticals/home-services'
     | '/verticals/insurance'
     | '/verticals/nutra'
+    | '/verticals/other'
     | '/verticals/sweepstakes'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
@@ -208,6 +218,7 @@ export interface FileRouteTypes {
     | '/verticals/home-services'
     | '/verticals/insurance'
     | '/verticals/nutra'
+    | '/verticals/other'
     | '/verticals/sweepstakes'
     | '/blog'
   id:
@@ -227,6 +238,7 @@ export interface FileRouteTypes {
     | '/verticals/home-services'
     | '/verticals/insurance'
     | '/verticals/nutra'
+    | '/verticals/other'
     | '/verticals/sweepstakes'
     | '/blog/'
   fileRoutesById: FileRoutesById
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   VerticalsHomeServicesRoute: typeof VerticalsHomeServicesRoute
   VerticalsInsuranceRoute: typeof VerticalsInsuranceRoute
   VerticalsNutraRoute: typeof VerticalsNutraRoute
+  VerticalsOtherRoute: typeof VerticalsOtherRoute
   VerticalsSweepstakesRoute: typeof VerticalsSweepstakesRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
@@ -365,6 +378,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerticalsNutraRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verticals/other': {
+      id: '/verticals/other'
+      path: '/verticals/other'
+      fullPath: '/verticals/other'
+      preLoaderRoute: typeof VerticalsOtherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verticals/sweepstakes': {
       id: '/verticals/sweepstakes'
       path: '/verticals/sweepstakes'
@@ -391,6 +411,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerticalsHomeServicesRoute: VerticalsHomeServicesRoute,
   VerticalsInsuranceRoute: VerticalsInsuranceRoute,
   VerticalsNutraRoute: VerticalsNutraRoute,
+  VerticalsOtherRoute: VerticalsOtherRoute,
   VerticalsSweepstakesRoute: VerticalsSweepstakesRoute,
   BlogIndexRoute: BlogIndexRoute,
 }
