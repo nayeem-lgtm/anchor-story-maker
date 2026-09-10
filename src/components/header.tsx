@@ -1,8 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { Button } from "@/components/ui/button"
-import { Lightning, CaretDown, List, X, PhoneCall } from "@phosphor-icons/react/dist/ssr"
+import { CaretDown, List, X, PhoneCall } from "@phosphor-icons/react/dist/ssr"
 import rayLogo from "@/assets/ray-logo-site.png"
 import { CallButton } from "@/components/call-button"
 
