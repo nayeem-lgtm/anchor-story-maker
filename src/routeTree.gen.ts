@@ -18,6 +18,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as VerticalsFinanceRouteImport } from './routes/verticals/finance'
 import { Route as VerticalsHomeServicesRouteImport } from './routes/verticals/home-services'
 import { Route as VerticalsInsuranceRouteImport } from './routes/verticals/insurance'
@@ -69,6 +70,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerticalsFinanceRoute = VerticalsFinanceRouteImport.update({
   id: '/verticals/finance',
   path: '/verticals/finance',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/verticals/insurance': typeof VerticalsInsuranceRoute
   '/verticals/nutra': typeof VerticalsNutraRoute
   '/verticals/sweepstakes': typeof VerticalsSweepstakesRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/verticals/insurance': typeof VerticalsInsuranceRoute
   '/verticals/nutra': typeof VerticalsNutraRoute
   '/verticals/sweepstakes': typeof VerticalsSweepstakesRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/verticals/insurance': typeof VerticalsInsuranceRoute
   '/verticals/nutra': typeof VerticalsNutraRoute
   '/verticals/sweepstakes': typeof VerticalsSweepstakesRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/verticals/insurance'
     | '/verticals/nutra'
     | '/verticals/sweepstakes'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/verticals/insurance'
     | '/verticals/nutra'
     | '/verticals/sweepstakes'
+    | '/blog'
   id:
     | '__root__'
     | '/'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/verticals/insurance'
     | '/verticals/nutra'
     | '/verticals/sweepstakes'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   VerticalsInsuranceRoute: typeof VerticalsInsuranceRoute
   VerticalsNutraRoute: typeof VerticalsNutraRoute
   VerticalsSweepstakesRoute: typeof VerticalsSweepstakesRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -277,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verticals/finance': {
       id: '/verticals/finance'
       path: '/verticals/finance'
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerticalsInsuranceRoute: VerticalsInsuranceRoute,
   VerticalsNutraRoute: VerticalsNutraRoute,
   VerticalsSweepstakesRoute: VerticalsSweepstakesRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
