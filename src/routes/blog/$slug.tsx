@@ -20,12 +20,38 @@ const files = import.meta.glob("/src/content/blog/*.md", {
   import: "default",
 }) as Record<string, () => Promise<string>>;
 
+/** Removes the duplicated leading H1 + hero image that the source articles ship with. */
+function cleanContent(raw: string, title: string) {
+  const lines = raw.split("\n");
+  let removedImage = false;
+  const out: string[] = [];
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i] ?? "";
+    const trimmed = line.trim();
+    const stillInHead = out.join("").trim() === "";
+
+    if (stillInHead && trimmed === "") continue;
+    if (stillInHead && /^#\s+/.test(trimmed)) {
+      const heading = trimmed.replace(/^#\s+/, "").replace(/\*/g, "").trim().toLowerCase();
+      if (heading === title.trim().toLowerCase()) continue;
+    }
+    if (!removedImage && i < 8 && /^!\[[^\]]*\]\([^)]+\)$/.test(trimmed)) {
+      removedImage = true;
+      continue;
+    }
+    out.push(line);
+  }
+
+  return out.join("\n").trim();
+}
+
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
     const post = getPost(params.slug);
     const load = files[`/src/content/blog/${params.slug}.md`];
     if (!post || !load) throw notFound();
-    return { post, content: await load() };
+    return { post, content: cleanContent(await load(), post.title) };
   },
   head: ({ loaderData }) => {
     const post = loaderData?.post;
@@ -64,6 +90,10 @@ function BlogArticle() {
   const { post, content } = Route.useLoaderData();
   const progress = useReadingProgress();
 
+  const index = BLOG_POSTS.findIndex((p) => p.slug === post.slug);
+  const previous = index > 0 ? BLOG_POSTS[index - 1] : undefined;
+  const next = index >= 0 && index < BLOG_POSTS.length - 1 ? BLOG_POSTS[index + 1] : undefined;
+
   const related = BLOG_POSTS.filter(
     (p) => p.slug !== post.slug && p.category === post.category,
   )
@@ -75,68 +105,72 @@ function BlogArticle() {
       <Header />
 
       {/* Reading progress */}
-      <div className="fixed inset-x-0 top-0 z-50 h-1 bg-transparent">
+      <div className="fixed inset-x-0 top-0 z-50 h-[3px] bg-transparent">
         <div
           className="h-full bg-[var(--color-keppel-500)] transition-[width] duration-150"
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <main className="relative pt-28 pb-24">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] overflow-hidden">
-          <div className="absolute left-1/2 top-[-200px] h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[var(--color-keppel-300)]/12 blur-3xl" />
-        </div>
+      <main className="relative pb-24">
+        {/* Article hero */}
+        <section className="relative overflow-hidden pt-28 pb-10">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[460px]">
+            <div className="absolute left-1/2 top-[-220px] h-[440px] w-[860px] -translate-x-1/2 rounded-full bg-[var(--color-keppel-300)]/12 blur-3xl" />
+          </div>
+
+          <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+            <nav className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-baltic-sea-400)]">
+              <Link to="/blog" className="transition-colors hover:text-[var(--color-keppel-600)]">
+                Blog
+              </Link>
+              <span aria-hidden>/</span>
+              <span className="text-[var(--color-keppel-600)]">{post.category}</span>
+            </nav>
+
+            <h1 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-[var(--color-baltic-sea-50)] sm:text-4xl lg:text-[2.75rem]">
+              {post.title}
+            </h1>
+
+            <p className="mt-5 text-base leading-relaxed text-[var(--color-baltic-sea-300)]">
+              {post.excerpt}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[var(--color-baltic-sea-700)] pt-5 text-xs text-[var(--color-baltic-sea-400)]">
+              <span className="inline-flex items-center gap-1.5">
+                <UserCircle weight="fill" className="h-4 w-4 text-[var(--color-keppel-500)]" />
+                {post.author}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarBlank className="h-3.5 w-3.5" />
+                {post.date}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5" />
+                {post.readTime}
+              </span>
+            </div>
+          </div>
+        </section>
 
         <article className="relative mx-auto max-w-3xl px-4 sm:px-6">
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-1.5 text-sm text-[var(--color-baltic-sea-300)] transition-colors hover:text-[var(--color-keppel-600)]"
-          >
-            <ArrowLeft weight="bold" className="h-4 w-4" />
-            All articles
-          </Link>
-
-          <div className="mt-8">
-            <span className="inline-flex rounded-full border border-[var(--color-keppel-300)]/40 bg-[var(--color-keppel-950)] px-3 py-1 text-xs font-medium text-[var(--color-keppel-600)]">
-              {post.category}
-            </span>
-          </div>
-
-          <h1 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-[var(--color-baltic-sea-50)] sm:text-4xl lg:text-[2.75rem]">
-            {post.title}
-          </h1>
-
-          <div className="mt-6 flex flex-wrap items-center gap-5 border-b border-[var(--color-baltic-sea-700)] pb-6 text-xs text-[var(--color-baltic-sea-400)]">
-            <span className="inline-flex items-center gap-1.5">
-              <UserCircle weight="fill" className="h-4 w-4 text-[var(--color-keppel-500)]" />
-              {post.author}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CalendarBlank className="h-3.5 w-3.5" />
-              {post.date}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5" />
-              {post.readTime}
-            </span>
-          </div>
-
           <img
             src={post.image}
             alt={post.title}
-            className="mt-8 w-full rounded-3xl border border-[var(--color-baltic-sea-700)] object-cover"
+            className="w-full rounded-3xl border border-[var(--color-baltic-sea-700)] object-cover"
           />
 
           <div
-            className="prose prose-lg mt-10 max-w-none
+            className="prose prose-lg mt-12 max-w-none
               prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-[var(--color-baltic-sea-50)]
-              prose-h2:mt-12 prose-h2:text-2xl prose-h3:mt-8 prose-h3:text-xl
-              prose-p:text-[var(--color-baltic-sea-200)] prose-p:leading-relaxed
-              prose-li:text-[var(--color-baltic-sea-200)] prose-li:marker:text-[var(--color-keppel-500)]
+              prose-h2:mt-14 prose-h2:mb-4 prose-h2:text-[1.6rem] prose-h2:leading-snug
+              prose-h3:mt-10 prose-h3:mb-3 prose-h3:text-xl
+              prose-p:text-[1.0625rem] prose-p:leading-[1.85] prose-p:text-[var(--color-baltic-sea-200)]
+              prose-li:text-[var(--color-baltic-sea-200)] prose-li:leading-[1.8] prose-li:marker:text-[var(--color-keppel-500)]
               prose-strong:text-[var(--color-baltic-sea-50)]
-              prose-a:text-[var(--color-keppel-600)] prose-a:no-underline hover:prose-a:underline
+              prose-a:text-[var(--color-keppel-600)] prose-a:underline prose-a:decoration-[var(--color-keppel-300)] prose-a:underline-offset-4
               prose-img:rounded-2xl prose-img:border prose-img:border-[var(--color-baltic-sea-700)]
-              prose-blockquote:border-l-[var(--color-keppel-400)] prose-blockquote:text-[var(--color-baltic-sea-200)]
+              prose-blockquote:rounded-r-xl prose-blockquote:border-l-4 prose-blockquote:border-l-[var(--color-keppel-400)] prose-blockquote:bg-[var(--color-keppel-950)] prose-blockquote:py-1 prose-blockquote:not-italic prose-blockquote:text-[var(--color-baltic-sea-200)]
               prose-table:text-sm prose-th:text-[var(--color-baltic-sea-50)] prose-td:text-[var(--color-baltic-sea-200)]
               prose-hr:border-[var(--color-baltic-sea-700)]"
           >
@@ -158,6 +192,52 @@ function BlogArticle() {
             >
               Get in touch
               <ArrowRight weight="bold" className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {/* Prev / next */}
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+            {previous ? (
+              <Link
+                to="/blog/$slug"
+                params={{ slug: previous.slug }}
+                className="group rounded-2xl border border-[var(--color-baltic-sea-700)] bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[var(--color-keppel-300)]"
+              >
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--color-baltic-sea-400)]">
+                  <ArrowLeft weight="bold" className="h-3.5 w-3.5" />
+                  Previous
+                </span>
+                <p className="mt-2 text-sm font-semibold leading-snug text-[var(--color-baltic-sea-50)] group-hover:text-[var(--color-keppel-600)]">
+                  {previous.title}
+                </p>
+              </Link>
+            ) : (
+              <div className="hidden sm:block" />
+            )}
+            {next ? (
+              <Link
+                to="/blog/$slug"
+                params={{ slug: next.slug }}
+                className="group rounded-2xl border border-[var(--color-baltic-sea-700)] bg-white p-5 text-right transition-all hover:-translate-y-0.5 hover:border-[var(--color-keppel-300)]"
+              >
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--color-baltic-sea-400)]">
+                  Next
+                  <ArrowRight weight="bold" className="h-3.5 w-3.5" />
+                </span>
+                <p className="mt-2 text-sm font-semibold leading-snug text-[var(--color-baltic-sea-50)] group-hover:text-[var(--color-keppel-600)]">
+                  {next.title}
+                </p>
+              </Link>
+            ) : null}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-baltic-sea-700)] px-5 py-2.5 text-sm text-[var(--color-baltic-sea-200)] transition-colors hover:border-[var(--color-keppel-300)] hover:text-[var(--color-keppel-600)]"
+            >
+              <ArrowLeft weight="bold" className="h-4 w-4" />
+              Back to all articles
             </Link>
           </div>
         </article>
