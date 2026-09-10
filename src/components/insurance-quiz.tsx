@@ -284,7 +284,7 @@ export function InsuranceQuiz({
             </p>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
+              <div className="sm:col-span-2">
                 <label htmlFor={id("name")} className={LABEL}>Name</label>
                 <input id={id("name")} required placeholder="Jane Smith" className={FIELD} />
               </div>
@@ -295,10 +295,6 @@ export function InsuranceQuiz({
               <div>
                 <label htmlFor={id("phone")} className={LABEL}>Phone</label>
                 <input id={id("phone")} type="tel" placeholder="(555) 123-4567" className={FIELD} />
-              </div>
-              <div>
-                <label htmlFor={id("states")} className={LABEL}>Target states</label>
-                <input id={id("states")} placeholder="FL, TX, OH — or Nationwide" className={FIELD} />
               </div>
             </div>
 
