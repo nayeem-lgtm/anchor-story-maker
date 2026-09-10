@@ -34,6 +34,7 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > window.innerHeight * 0.5)
+      setPinned(window.scrollY > 16)
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
