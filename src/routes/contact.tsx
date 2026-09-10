@@ -137,7 +137,7 @@ const INTERESTS = ["Buy Calls", "Buy Leads", "Both", "Become an Affiliate", "Oth
 const VERTICALS = ["Insurance", "Home Services", "Finance", "Legal"];
 
 const FIELD =
-  "w-full rounded-xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-950)]/80 px-4 py-3 text-sm text-[var(--color-baltic-sea-100)] placeholder:text-[var(--color-baltic-sea-500)] outline-none transition-colors focus:border-[var(--color-keppel-500)]";
+  "w-full rounded-xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-950)]/80 px-4 py-3 text-base sm:text-sm text-[var(--color-baltic-sea-100)] placeholder:text-[var(--color-baltic-sea-500)] outline-none transition-colors focus:border-[var(--color-keppel-500)]";
 const LABEL =
   "mb-2 block text-xs font-medium uppercase tracking-wider text-[var(--color-baltic-sea-300)]";
 
