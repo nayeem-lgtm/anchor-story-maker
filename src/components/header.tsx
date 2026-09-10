@@ -298,17 +298,17 @@ export function Header() {
               Contact Us
             </a>
 
-            <Button className="mt-2 w-full bg-[var(--color-keppel-400)] text-[var(--color-keppel-950)] hover:bg-[var(--color-keppel-300)] rounded-xl py-3 h-auto text-sm">
-              <Lightning weight="fill" className="mr-1.5 h-4 w-4" />
-              Get Started
-            </Button>
-
             <a
               href="tel:+18888709196"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-keppel-400)]/40 bg-[var(--color-keppel-400)]/10 py-3 text-sm font-medium text-[var(--color-baltic-sea-100)]"
+              className="group relative mt-2 flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-[var(--color-keppel-400)]/50 bg-[var(--color-keppel-400)]/15 py-3.5 text-sm font-semibold text-[var(--color-baltic-sea-100)]"
             >
-              <PhoneCall weight="fill" className="h-4 w-4 text-[var(--color-keppel-500)]" />
+              <span className="relative flex h-6 w-6 items-center justify-center">
+                <span aria-hidden className="absolute inset-0 rounded-full border border-[var(--color-keppel-400)]/60 motion-safe:animate-ping" />
+                <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-keppel-400)] text-[var(--color-keppel-950)]">
+                  <PhoneCall weight="fill" className="h-3.5 w-3.5" />
+                </span>
+              </span>
               (888) 870-9196
             </a>
           </div>
