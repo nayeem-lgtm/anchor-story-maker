@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer";
 import { BentoCard } from "@/components/bento-card";
 import { Button } from "@/components/ui/button";
 import { CallFlowDiagram, LeadRoutingDiagram, TrafficDiagram } from "@/components/service-graphics";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
 
 const title = "Our Services | RAY Advertising";
 const description =
@@ -326,35 +326,47 @@ function ServicesPage() {
         <section className="border-t border-[var(--color-baltic-sea-900)] py-24">
           <div className="mx-auto max-w-[1400px] px-2.5 sm:px-6 lg:px-12">
             <AnimatedItem delay={0}>
-              <BentoCard className="neo-glow p-8 md:p-12">
-                <div className="grid gap-8 border-b border-[var(--color-baltic-sea-800)] pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
+              <BentoCard className="neo-glow relative overflow-hidden p-8 md:p-14">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--color-keppel-400)]/12 blur-3xl"
+                />
+                <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
                   <div>
-                    <span className="text-sm font-medium uppercase tracking-wider text-[var(--color-keppel-400)]">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-keppel-400)]/30 bg-[var(--color-keppel-400)]/10 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--color-keppel-500)]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-keppel-400)]" />
                       One performance partner
                     </span>
-                    <h2 className="mt-3 max-w-3xl text-3xl font-bold text-[var(--color-baltic-sea-100)] text-balance md:text-4xl">
+                    <h2 className="mt-5 max-w-3xl text-3xl font-bold tracking-tight text-[var(--color-baltic-sea-100)] text-balance md:text-[2.75rem] md:leading-[1.1]">
                       Everything you get with RAY
                     </h2>
                     <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-baltic-sea-400)] md:text-lg">
                       Calls, leads, and traffic work together as one acquisition system, built around your targets and delivery needs.
                     </p>
                   </div>
-                  <a href="/contact">
-                    <Button className="h-auto rounded-full bg-[var(--color-keppel-400)] px-6 py-3 text-sm text-[var(--color-keppel-950)] shadow-lg shadow-[var(--color-keppel-400)]/20 hover:bg-[var(--color-keppel-300)]">
+                  <a href="/contact" className="shrink-0">
+                    <Button className="group h-auto rounded-full bg-[var(--color-keppel-400)] px-7 py-3.5 text-sm font-medium text-[var(--color-keppel-950)] shadow-lg shadow-[var(--color-keppel-400)]/25 transition-all hover:bg-[var(--color-keppel-300)] hover:shadow-xl hover:shadow-[var(--color-keppel-400)]/30">
                       Start growing
-                      <ArrowRight weight="bold" className="ml-2 h-4 w-4" />
+                      <ArrowRight
+                        weight="bold"
+                        className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1"
+                      />
                     </Button>
                   </a>
                 </div>
 
-                <ul className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="relative mt-10 h-px w-full bg-gradient-to-r from-[var(--color-keppel-400)]/50 via-[var(--color-baltic-sea-800)] to-transparent" />
+
+                <ul className="relative mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {COMBINED_BENEFITS.map((benefit) => (
                     <li
                       key={benefit}
-                      className="flex items-start gap-3 border-b border-[var(--color-baltic-sea-900)] pb-4"
+                      className="group flex items-start gap-3 rounded-2xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-950)]/40 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-keppel-400)]/40 hover:bg-[var(--color-keppel-400)]/[0.06]"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-keppel-400)]" />
-                      <span className="text-base leading-relaxed text-[var(--color-baltic-sea-200)]">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-keppel-400)]/35 bg-[var(--color-keppel-400)]/12 text-[var(--color-keppel-500)] transition-colors group-hover:bg-[var(--color-keppel-400)] group-hover:text-[var(--color-keppel-950)]">
+                        <Check weight="bold" className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="text-[0.95rem] leading-relaxed text-[var(--color-baltic-sea-200)]">
                         {benefit}
                       </span>
                     </li>
