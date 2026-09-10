@@ -20,6 +20,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as VerticalsEcommerceRouteImport } from './routes/verticals/ecommerce'
 import { Route as VerticalsFinanceRouteImport } from './routes/verticals/finance'
 import { Route as VerticalsHomeServicesRouteImport } from './routes/verticals/home-services'
 import { Route as VerticalsInsuranceRouteImport } from './routes/verticals/insurance'
@@ -81,6 +82,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerticalsEcommerceRoute = VerticalsEcommerceRouteImport.update({
+  id: '/verticals/ecommerce',
+  path: '/verticals/ecommerce',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerticalsFinanceRoute = VerticalsFinanceRouteImport.update({
   id: '/verticals/finance',
   path: '/verticals/finance',
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/verticals/ecommerce': typeof VerticalsEcommerceRoute
   '/verticals/finance': typeof VerticalsFinanceRoute
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/verticals/ecommerce': typeof VerticalsEcommerceRoute
   '/verticals/finance': typeof VerticalsFinanceRoute
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/verticals/ecommerce': typeof VerticalsEcommerceRoute
   '/verticals/finance': typeof VerticalsFinanceRoute
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/chat'
     | '/blog/$slug'
+    | '/verticals/ecommerce'
     | '/verticals/finance'
     | '/verticals/home-services'
     | '/verticals/insurance'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/chat'
     | '/blog/$slug'
+    | '/verticals/ecommerce'
     | '/verticals/finance'
     | '/verticals/home-services'
     | '/verticals/insurance'
@@ -211,6 +222,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/chat'
     | '/blog/$slug'
+    | '/verticals/ecommerce'
     | '/verticals/finance'
     | '/verticals/home-services'
     | '/verticals/insurance'
@@ -230,6 +242,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ApiChatRoute: typeof ApiChatRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  VerticalsEcommerceRoute: typeof VerticalsEcommerceRoute
   VerticalsFinanceRoute: typeof VerticalsFinanceRoute
   VerticalsHomeServicesRoute: typeof VerticalsHomeServicesRoute
   VerticalsInsuranceRoute: typeof VerticalsInsuranceRoute
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verticals/ecommerce': {
+      id: '/verticals/ecommerce'
+      path: '/verticals/ecommerce'
+      fullPath: '/verticals/ecommerce'
+      preLoaderRoute: typeof VerticalsEcommerceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verticals/finance': {
       id: '/verticals/finance'
       path: '/verticals/finance'
@@ -366,6 +386,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ApiChatRoute: ApiChatRoute,
   BlogSlugRoute: BlogSlugRoute,
+  VerticalsEcommerceRoute: VerticalsEcommerceRoute,
   VerticalsFinanceRoute: VerticalsFinanceRoute,
   VerticalsHomeServicesRoute: VerticalsHomeServicesRoute,
   VerticalsInsuranceRoute: VerticalsInsuranceRoute,
