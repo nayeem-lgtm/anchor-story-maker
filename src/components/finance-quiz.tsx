@@ -252,7 +252,7 @@ export function FinanceQuiz({
                 type="button"
                 disabled={stepIndex === 0}
                 onClick={() => setStepIndex((i) => Math.max(i - 1, 0))}
-                className="inline-flex items-center gap-1.5 text-sm text-[var(--color-baltic-sea-500)] transition-colors hover:text-[var(--color-baltic-sea-200)] disabled:opacity-0"
+                className="inline-flex min-h-6 items-center gap-1.5 py-0.5 text-sm text-[var(--color-baltic-sea-500)] transition-colors hover:text-[var(--color-baltic-sea-200)] disabled:opacity-0"
               >
                 <ArrowLeft weight="bold" className="h-4 w-4" />
                 Back
