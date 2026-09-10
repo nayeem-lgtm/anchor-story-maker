@@ -134,7 +134,26 @@ const PATHS = [
 ];
 
 const INTERESTS = ["Buy Calls", "Buy Leads", "Both", "Become an Affiliate", "Other"];
-const VERTICALS = ["Insurance", "Home Services", "Finance", "Legal"];
+const VERTICALS = [
+  "Insurance",
+  "Home Services",
+  "Finance",
+  "Ecommerce",
+  "Nutra / Health & Wellness",
+  "Sweepstakes",
+  "Education",
+  "Travel & Flights",
+  "MVAS",
+  "App Installs",
+  "iGaming",
+  "Adult",
+  "COD",
+  "Software",
+  "Telecom",
+  "Jobs",
+  "Legal",
+  "Other",
+];
 
 const FIELD =
   "w-full rounded-xl border border-[var(--color-baltic-sea-800)] bg-[var(--color-baltic-sea-950)]/80 px-4 py-3 text-base sm:text-sm text-[var(--color-baltic-sea-100)] placeholder:text-[var(--color-baltic-sea-500)] outline-none transition-colors focus:border-[var(--color-keppel-500)]";
