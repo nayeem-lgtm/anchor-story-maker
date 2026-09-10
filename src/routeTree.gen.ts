@@ -19,6 +19,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as VerticalsFinanceRouteImport } from './routes/verticals/finance'
 import { Route as VerticalsHomeServicesRouteImport } from './routes/verticals/home-services'
 import { Route as VerticalsInsuranceRouteImport } from './routes/verticals/insurance'
@@ -75,6 +76,11 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerticalsFinanceRoute = VerticalsFinanceRouteImport.update({
   id: '/verticals/finance',
   path: '/verticals/finance',
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/verticals/finance': typeof VerticalsFinanceRoute
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/verticals/finance': typeof VerticalsFinanceRoute
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/verticals/finance': typeof VerticalsFinanceRoute
   '/verticals/home-services': typeof VerticalsHomeServicesRoute
   '/verticals/insurance': typeof VerticalsInsuranceRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/api/chat'
+    | '/blog/$slug'
     | '/verticals/finance'
     | '/verticals/home-services'
     | '/verticals/insurance'
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/api/chat'
+    | '/blog/$slug'
     | '/verticals/finance'
     | '/verticals/home-services'
     | '/verticals/insurance'
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/api/chat'
+    | '/blog/$slug'
     | '/verticals/finance'
     | '/verticals/home-services'
     | '/verticals/insurance'
@@ -217,6 +229,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
   ApiChatRoute: typeof ApiChatRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   VerticalsFinanceRoute: typeof VerticalsFinanceRoute
   VerticalsHomeServicesRoute: typeof VerticalsHomeServicesRoute
   VerticalsInsuranceRoute: typeof VerticalsInsuranceRoute
@@ -297,6 +310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verticals/finance': {
       id: '/verticals/finance'
       path: '/verticals/finance'
@@ -345,6 +365,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
   ApiChatRoute: ApiChatRoute,
+  BlogSlugRoute: BlogSlugRoute,
   VerticalsFinanceRoute: VerticalsFinanceRoute,
   VerticalsHomeServicesRoute: VerticalsHomeServicesRoute,
   VerticalsInsuranceRoute: VerticalsInsuranceRoute,
