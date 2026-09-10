@@ -97,7 +97,7 @@ export function Footer() {
                 <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-baltic-sea-400)]">
                   {column.title}
                 </h4>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-1">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <a
