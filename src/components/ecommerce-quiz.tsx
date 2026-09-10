@@ -130,7 +130,7 @@ export function EcommerceQuiz({
 
   if (submitted) {
     return (
-      <BentoCard className="p-8 text-center md:p-10">
+      <BentoCard className="p-8 text-center md:p-10" role="status" aria-live="polite">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-keppel-950)]/60 ring-1 ring-[var(--color-keppel-700)]/50">
           <ShieldCheck weight="duotone" className="h-7 w-7 text-[var(--color-keppel-400)]" />
         </div>
