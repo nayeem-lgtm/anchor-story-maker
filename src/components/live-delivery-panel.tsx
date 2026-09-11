@@ -10,6 +10,7 @@ import {
   Phone,
   ShieldCheck,
   ShoppingBag,
+  ShoppingCart,
   SolarPanel,
   Stethoscope,
   UserPlus,
@@ -21,7 +22,7 @@ type DeliveryEvent = {
   id: number
   icon: Icon
   vertical: string
-  type: "call" | "lead"
+  type: "call" | "lead" | "sale"
   state: string
   ts: number
 }
@@ -36,7 +37,7 @@ const EVENT_TEMPLATES: Omit<DeliveryEvent, "id" | "ts">[] = [
   { icon: Car, vertical: "Auto Insurance", type: "lead", state: "GA" },
   { icon: Bank, vertical: "Tax Relief", type: "call", state: "IL" },
   { icon: HouseLine, vertical: "Windows", type: "lead", state: "NC" },
-  { icon: ShoppingBag, vertical: "Ecommerce", type: "lead", state: "PA" },
+  { icon: ShoppingBag, vertical: "Ecommerce", type: "sale", state: "PA" },
 ]
 
 function timeAgo(ts: number, now: number) {

@@ -11,7 +11,7 @@ const FEATURES = [
     icon: ShieldCheck,
     title: "Vetted Quality",
     description:
-      "Every traffic source goes through dedicated QA to help ensure the leads and calls you receive meet your buying requirements.",
+      "Every traffic source goes through AI screening to help ensure the leads, calls, and sales you receive meet your buying requirements.",
   },
   {
     icon: Scales,
@@ -86,7 +86,7 @@ export function WhyRay() {
               }}
             />
             <span className="text-sm font-medium text-[var(--color-keppel-600)] uppercase tracking-wider">
-              Why RAY
+              The RAY Advantage
             </span>
             <h2 className="mt-3 text-3xl font-bold text-[var(--color-baltic-sea-100)] md:text-4xl text-balance">
               Why Buyers Choose RAY
