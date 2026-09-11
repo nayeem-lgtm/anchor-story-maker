@@ -176,7 +176,13 @@ export function LiveDeliveryPanel() {
               <span className="min-w-0 text-[var(--color-baltic-sea-100)]">
                 <span className="font-medium">{e.vertical}</span>{" "}
                 <span className="inline-flex items-center gap-1 text-[var(--color-baltic-sea-400)]">
-                  {e.type === "call" ? <Phone size={12} weight="fill" /> : <UserPlus size={12} weight="fill" />}
+                  {e.type === "call" ? (
+                    <Phone size={12} weight="fill" />
+                  ) : e.type === "sale" ? (
+                    <ShoppingCart size={12} weight="fill" />
+                  ) : (
+                    <UserPlus size={12} weight="fill" />
+                  )}
                   {e.type} delivered
                 </span>
               </span>
